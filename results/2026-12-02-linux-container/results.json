@@ -1,0 +1,782 @@
+[
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apkBytes",
+    "unit": "bytes",
+    "values": [
+      39521901
+    ],
+    "variant": "arm64-v8a release",
+    "stats": {
+      "n": 1,
+      "median": 39521901,
+      "p90": 39521901,
+      "mean": 39521901,
+      "stddev": 0,
+      "min": 39521901,
+      "max": 39521901
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:other:compressed",
+    "unit": "bytes",
+    "values": [
+      44328
+    ],
+    "stats": {
+      "n": 1,
+      "median": 44328,
+      "p90": 44328,
+      "mean": 44328,
+      "stddev": 0,
+      "min": 44328,
+      "max": 44328
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:other:uncompressed",
+    "unit": "bytes",
+    "values": [
+      132337
+    ],
+    "stats": {
+      "n": 1,
+      "median": 132337,
+      "p90": 132337,
+      "mean": 132337,
+      "stddev": 0,
+      "min": 132337,
+      "max": 132337
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:otherAssets:compressed",
+    "unit": "bytes",
+    "values": [
+      4086
+    ],
+    "stats": {
+      "n": 1,
+      "median": 4086,
+      "p90": 4086,
+      "mean": 4086,
+      "stddev": 0,
+      "min": 4086,
+      "max": 4086
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:otherAssets:uncompressed",
+    "unit": "bytes",
+    "values": [
+      4086
+    ],
+    "stats": {
+      "n": 1,
+      "median": 4086,
+      "p90": 4086,
+      "mean": 4086,
+      "stddev": 0,
+      "min": 4086,
+      "max": 4086
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:dex:compressed",
+    "unit": "bytes",
+    "values": [
+      12618676
+    ],
+    "stats": {
+      "n": 1,
+      "median": 12618676,
+      "p90": 12618676,
+      "mean": 12618676,
+      "stddev": 0,
+      "min": 12618676,
+      "max": 12618676
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:dex:uncompressed",
+    "unit": "bytes",
+    "values": [
+      12618676
+    ],
+    "stats": {
+      "n": 1,
+      "median": 12618676,
+      "p90": 12618676,
+      "mean": 12618676,
+      "stddev": 0,
+      "min": 12618676,
+      "max": 12618676
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:nativeLibs:compressed",
+    "unit": "bytes",
+    "values": [
+      24961184
+    ],
+    "stats": {
+      "n": 1,
+      "median": 24961184,
+      "p90": 24961184,
+      "mean": 24961184,
+      "stddev": 0,
+      "min": 24961184,
+      "max": 24961184
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:nativeLibs:uncompressed",
+    "unit": "bytes",
+    "values": [
+      24961184
+    ],
+    "stats": {
+      "n": 1,
+      "median": 24961184,
+      "p90": 24961184,
+      "mean": 24961184,
+      "stddev": 0,
+      "min": 24961184,
+      "max": 24961184
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:jsOrPlan:compressed",
+    "unit": "bytes",
+    "values": [
+      104394
+    ],
+    "stats": {
+      "n": 1,
+      "median": 104394,
+      "p90": 104394,
+      "mean": 104394,
+      "stddev": 0,
+      "min": 104394,
+      "max": 104394
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:jsOrPlan:uncompressed",
+    "unit": "bytes",
+    "values": [
+      370136
+    ],
+    "stats": {
+      "n": 1,
+      "median": 370136,
+      "p90": 370136,
+      "mean": 370136,
+      "stddev": 0,
+      "min": 370136,
+      "max": 370136
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:resources:compressed",
+    "unit": "bytes",
+    "values": [
+      1621508
+    ],
+    "stats": {
+      "n": 1,
+      "median": 1621508,
+      "p90": 1621508,
+      "mean": 1621508,
+      "stddev": 0,
+      "min": 1621508,
+      "max": 1621508
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:resources:uncompressed",
+    "unit": "bytes",
+    "values": [
+      1975428
+    ],
+    "stats": {
+      "n": 1,
+      "median": 1975428,
+      "p90": 1975428,
+      "mean": 1975428,
+      "stddev": 0,
+      "min": 1975428,
+      "max": 1975428
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apkBytes",
+    "unit": "bytes",
+    "values": [
+      29220069
+    ],
+    "variant": "arm64-v8a release",
+    "stats": {
+      "n": 1,
+      "median": 29220069,
+      "p90": 29220069,
+      "mean": 29220069,
+      "stddev": 0,
+      "min": 29220069,
+      "max": 29220069
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:other:compressed",
+    "unit": "bytes",
+    "values": [
+      19758
+    ],
+    "stats": {
+      "n": 1,
+      "median": 19758,
+      "p90": 19758,
+      "mean": 19758,
+      "stddev": 0,
+      "min": 19758,
+      "max": 19758
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:other:uncompressed",
+    "unit": "bytes",
+    "values": [
+      74768
+    ],
+    "stats": {
+      "n": 1,
+      "median": 74768,
+      "p90": 74768,
+      "mean": 74768,
+      "stddev": 0,
+      "min": 74768,
+      "max": 74768
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:otherAssets:compressed",
+    "unit": "bytes",
+    "values": [
+      14879
+    ],
+    "stats": {
+      "n": 1,
+      "median": 14879,
+      "p90": 14879,
+      "mean": 14879,
+      "stddev": 0,
+      "min": 14879,
+      "max": 14879
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:otherAssets:uncompressed",
+    "unit": "bytes",
+    "values": [
+      14879
+    ],
+    "stats": {
+      "n": 1,
+      "median": 14879,
+      "p90": 14879,
+      "mean": 14879,
+      "stddev": 0,
+      "min": 14879,
+      "max": 14879
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:dex:compressed",
+    "unit": "bytes",
+    "values": [
+      1368432
+    ],
+    "stats": {
+      "n": 1,
+      "median": 1368432,
+      "p90": 1368432,
+      "mean": 1368432,
+      "stddev": 0,
+      "min": 1368432,
+      "max": 1368432
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:dex:uncompressed",
+    "unit": "bytes",
+    "values": [
+      1368432
+    ],
+    "stats": {
+      "n": 1,
+      "median": 1368432,
+      "p90": 1368432,
+      "mean": 1368432,
+      "stddev": 0,
+      "min": 1368432,
+      "max": 1368432
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:nativeLibs:compressed",
+    "unit": "bytes",
+    "values": [
+      27766856
+    ],
+    "stats": {
+      "n": 1,
+      "median": 27766856,
+      "p90": 27766856,
+      "mean": 27766856,
+      "stddev": 0,
+      "min": 27766856,
+      "max": 27766856
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:nativeLibs:uncompressed",
+    "unit": "bytes",
+    "values": [
+      27766856
+    ],
+    "stats": {
+      "n": 1,
+      "median": 27766856,
+      "p90": 27766856,
+      "mean": 27766856,
+      "stddev": 0,
+      "min": 27766856,
+      "max": 27766856
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:resources:compressed",
+    "unit": "bytes",
+    "values": [
+      19413
+    ],
+    "stats": {
+      "n": 1,
+      "median": 19413,
+      "p90": 19413,
+      "mean": 19413,
+      "stddev": 0,
+      "min": 19413,
+      "max": 19413
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:resources:uncompressed",
+    "unit": "bytes",
+    "values": [
+      22672
+    ],
+    "stats": {
+      "n": 1,
+      "median": 22672,
+      "p90": 22672,
+      "mean": 22672,
+      "stddev": 0,
+      "min": 22672,
+      "max": 22672
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apkBytes",
+    "unit": "bytes",
+    "values": [
+      28245273
+    ],
+    "variant": "arm64-v8a release",
+    "stats": {
+      "n": 1,
+      "median": 28245273,
+      "p90": 28245273,
+      "mean": 28245273,
+      "stddev": 0,
+      "min": 28245273,
+      "max": 28245273
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:other:compressed",
+    "unit": "bytes",
+    "values": [
+      158387
+    ],
+    "stats": {
+      "n": 1,
+      "median": 158387,
+      "p90": 158387,
+      "mean": 158387,
+      "stddev": 0,
+      "min": 158387,
+      "max": 158387
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:other:uncompressed",
+    "unit": "bytes",
+    "values": [
+      348314
+    ],
+    "stats": {
+      "n": 1,
+      "median": 348314,
+      "p90": 348314,
+      "mean": 348314,
+      "stddev": 0,
+      "min": 348314,
+      "max": 348314
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:otherAssets:compressed",
+    "unit": "bytes",
+    "values": [
+      2854
+    ],
+    "stats": {
+      "n": 1,
+      "median": 2854,
+      "p90": 2854,
+      "mean": 2854,
+      "stddev": 0,
+      "min": 2854,
+      "max": 2854
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:otherAssets:uncompressed",
+    "unit": "bytes",
+    "values": [
+      3167
+    ],
+    "stats": {
+      "n": 1,
+      "median": 3167,
+      "p90": 3167,
+      "mean": 3167,
+      "stddev": 0,
+      "min": 3167,
+      "max": 3167
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:dex:compressed",
+    "unit": "bytes",
+    "values": [
+      5228728
+    ],
+    "stats": {
+      "n": 1,
+      "median": 5228728,
+      "p90": 5228728,
+      "mean": 5228728,
+      "stddev": 0,
+      "min": 5228728,
+      "max": 5228728
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:dex:uncompressed",
+    "unit": "bytes",
+    "values": [
+      5228728
+    ],
+    "stats": {
+      "n": 1,
+      "median": 5228728,
+      "p90": 5228728,
+      "mean": 5228728,
+      "stddev": 0,
+      "min": 5228728,
+      "max": 5228728
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:nativeLibs:compressed",
+    "unit": "bytes",
+    "values": [
+      18486104
+    ],
+    "stats": {
+      "n": 1,
+      "median": 18486104,
+      "p90": 18486104,
+      "mean": 18486104,
+      "stddev": 0,
+      "min": 18486104,
+      "max": 18486104
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:nativeLibs:uncompressed",
+    "unit": "bytes",
+    "values": [
+      18486104
+    ],
+    "stats": {
+      "n": 1,
+      "median": 18486104,
+      "p90": 18486104,
+      "mean": 18486104,
+      "stddev": 0,
+      "min": 18486104,
+      "max": 18486104
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:jsOrPlan:compressed",
+    "unit": "bytes",
+    "values": [
+      2001468
+    ],
+    "stats": {
+      "n": 1,
+      "median": 2001468,
+      "p90": 2001468,
+      "mean": 2001468,
+      "stddev": 0,
+      "min": 2001468,
+      "max": 2001468
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:jsOrPlan:uncompressed",
+    "unit": "bytes",
+    "values": [
+      2001468
+    ],
+    "stats": {
+      "n": 1,
+      "median": 2001468,
+      "p90": 2001468,
+      "mean": 2001468,
+      "stddev": 0,
+      "min": 2001468,
+      "max": 2001468
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:resources:compressed",
+    "unit": "bytes",
+    "values": [
+      2039783
+    ],
+    "stats": {
+      "n": 1,
+      "median": 2039783,
+      "p90": 2039783,
+      "mean": 2039783,
+      "stddev": 0,
+      "min": 2039783,
+      "max": 2039783
+    }
+  },
+  {
+    "suite": "size",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "android",
+    "method": "artifact",
+    "metric": "apk:resources:uncompressed",
+    "unit": "bytes",
+    "values": [
+      2362222
+    ],
+    "stats": {
+      "n": 1,
+      "median": 2362222,
+      "p90": 2362222,
+      "mean": 2362222,
+      "stddev": 0,
+      "min": 2362222,
+      "max": 2362222
+    }
+  }
+]

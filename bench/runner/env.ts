@@ -177,9 +177,17 @@ export function captureEnvironment(opts: { iosUdid?: string; androidSerial?: str
 /** Human-readable block for reports and the console. */
 export function describeEnvironment(env: Environment): string {
   const h = env.host
-  const lines = [
-    `Host: ${h.model ?? ''} ${h.modelIdentifier ? `(${h.modelIdentifier})` : ''}, ${h.chip ?? h.cpu}, ${h.performanceCores ? `${h.performanceCores}P+${h.efficiencyCores}E cores` : `${h.cores} cores`}, ${h.ram ?? `${h.ramGB} GB`} RAM, ${h.macOS ? `macOS ${h.macOS}` : h.os}, power: ${h.powerSource ?? '?'}, low power: ${h.lowPowerMode ?? '?'}, thermal: ${h.thermal ?? '?'}`,
-  ]
+  const hostParts = [
+    [h.model, h.modelIdentifier && `(${h.modelIdentifier})`].filter(Boolean).join(' '),
+    h.chip ?? h.cpu,
+    h.performanceCores ? `${h.performanceCores}P+${h.efficiencyCores}E cores` : `${h.cores} cores`,
+    `${h.ram ?? `${h.ramGB} GB`} RAM`,
+    h.macOS ? `macOS ${h.macOS}` : h.os,
+    h.powerSource && `power: ${h.powerSource}`,
+    h.lowPowerMode && `low power: ${h.lowPowerMode}`,
+    h.thermal && `thermal: ${h.thermal}`,
+  ].filter(Boolean)
+  const lines = [`Host: ${hostParts.join(', ')}`]
   if (env.ios) lines.push(`iOS Simulator: ${env.ios.deviceType} "${env.ios.simulatorName}", ${env.ios.runtime}, Xcode ${env.ios.xcode}`)
   if (env.android) {
     const a = env.android

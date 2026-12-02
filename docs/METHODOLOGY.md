@@ -86,7 +86,8 @@ before that frame's layout. These choices are listed per app in `BENCH_NOTES.md`
 ### Size
 
 - Android: the release APK (arm64-v8a), with a breakdown of compressed and uncompressed bytes for native libraries,
-  dex, JS/plan, resources and other assets (`unzip -v`).
+  dex, JS/plan, resources and other assets (`unzip -v`). Exact links its compiled plan, Hermes bytecode and bundled
+  data into `libexactcanvas.so`, so for Exact they count under native libraries and `jsOrPlan` is absent.
 - iOS: an **unsigned device (iphoneos) release build**, zipped as an IPA, plus the installed `.app` size, the
   executable, `Frameworks/`, and the JS/plan files. Simulator builds are not used for size.
 

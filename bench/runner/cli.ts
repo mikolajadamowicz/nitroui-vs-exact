@@ -74,7 +74,7 @@ const selected = () => {
   return ts
 }
 
-function suiteOpts(platform: Platform): SuiteOpts {
+function suiteOpts(platform: Platform, needsDevice = true): SuiteOpts {
   return {
     iterations: Number(values.iterations),
     rounds: Math.max(1, Number(values.rounds)),
@@ -82,16 +82,17 @@ function suiteOpts(platform: Platform): SuiteOpts {
     rebuild: values.rebuild!,
     method: values.method,
     compilation: values.compilation,
-    device: platform === 'android' ? androidSerial(values.device) : simulatorUdid(values.device),
+    device: !needsDevice ? (values.device ?? '') : platform === 'android' ? androidSerial(values.device) : simulatorUdid(values.device),
   }
 }
 
 /** Shared prologue: environment recorded per platform, thermal state before/after. */
-function withRun(fn: (ctx: RunContext, platform: Platform, o: SuiteOpts) => void) {
+function withRun(fn: (ctx: RunContext, platform: Platform, o: SuiteOpts) => void, needsDevice = true) {
   const ctx = new RunContext(values.run)
   for (const platform of platforms) {
-    const o = suiteOpts(platform)
-    const env = captureEnvironment(platform === 'android' ? { androidSerial: o.device } : { iosUdid: o.device })
+    const o = suiteOpts(platform, needsDevice)
+    const device = o.device || undefined
+    const env = captureEnvironment(platform === 'android' ? { androidSerial: device } : { iosUdid: device })
     ctx.writeEnv(env, platform)
     console.log(`\n${describeEnvironment(env)}\nResults: results/${ctx.id}\n`)
     fn(ctx, platform, o)
@@ -148,10 +149,10 @@ try {
       withRun((ctx, p, o) => scenario(ctx, p, selected(), command, o))
       break
     case 'size':
-      withRun((ctx, p, o) => size(ctx, p, selected(), o))
+      withRun((ctx, p, o) => size(ctx, p, selected(), o), false)
       break
     case 'build-time':
-      withRun((ctx, p, o) => buildTime(ctx, p, selected(), o))
+      withRun((ctx, p, o) => buildTime(ctx, p, selected(), o), false)
       break
     case 'all':
       withRun((ctx, p, o) => {

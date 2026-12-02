@@ -3,7 +3,11 @@
 Benchmarks the same apps built with **[NitroUI](https://nitro-ui.com/docs)**, **[Expo Exact](https://github.com/expo/exact)**
 and an **Expo / React Native** baseline on iOS and Android: startup, rendering, memory, size and build/DX.
 
-> Status: work in progress. See [`docs/PLAN.md`](docs/PLAN.md) for the full plan.
+> **Status**: apps, harness and report are in place. Verified so far (in a Linux container, no Mac):
+> the `feed` app builds as an arm64 release APK for all three frameworks with the marker modules compiled in,
+> the Android harness compiles, and the size suite and report run. **Not yet verified:** iOS builds, the XCUITest
+> harness, and every run that needs a simulator or emulator. Those need a Mac (see [`docs/SETUP.md`](docs/SETUP.md)).
+> Plan: [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Layout
 
@@ -55,6 +59,20 @@ Every run records the Mac, simulator and emulator it ran on (see `results/<run>/
 Tables group runs by environment and never mix two.
 
 <!-- results:start -->
-_No results yet. Run `bun bench startup -p both` on a Mac, then `bun report`._
+### Environment `3be436c9b7ab`
+
+```
+Host: Intel(R) Xeon(R) Processor @ 2.30GHz, 4 cores, 16 GB RAM, linux 6.18.44-fc-v1098
+Frameworks: NitroUI 0.2.1, Exact db40227e4727 (2026-12-02), Expo 58.1.0 / RN 0.88.1
+Repo: 6d67f385396a (dirty)   Environment fingerprint: 3be436c9b7ab
+```
+
+Runs: `2026-12-02-linux-container`
+
+> Simulator/emulator numbers: compare frameworks with each other, not with real-device figures.
+
+| feed · android | NitroUI | Exact | Expo (RN) | method |
+|---|---:|---:|---:|---|
+| APK size (arm64, release) | 39.52 MB | 29.22 MB | **28.25 MB** | artifact |
 
 <!-- results:end -->
