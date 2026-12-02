@@ -7,7 +7,14 @@
     "bench": "bun bench/runner/cli.ts",
     "report": "bun report/build.ts",
     "fixtures": "bun apps/feed/data/gen.ts && bun tools/sync-fixtures.ts",
-    "fixtures:check": "bun tools/sync-fixtures.ts --check"
+    "fixtures:check": "bun tools/sync-fixtures.ts --check",
+    "typecheck": "tsc -p tsconfig.json"
   },
-  "engines": { "bun": ">=1.4.2" }
+  "engines": {
+    "bun": ">=1.4.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "5"
+  }
 }

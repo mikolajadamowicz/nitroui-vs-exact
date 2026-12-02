@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "Modules/*"
+    "Modules/*",
+    "../../../packages/marker-nitroui"
   ],
   "scripts": {
     "postinstall": "nitro-ui prepare",
@@ -18,7 +19,9 @@
     "nitro-ui-navigation": "0.2.1",
     "nitro-ui-glass": "0.2.1",
     "nitro-ui-cli": "0.2.1",
-    "react": "19.3.0"
+    "react": "19.3.0",
+    "app-benchmarker": "workspace:*",
+    "app-testid": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "19.3.0",

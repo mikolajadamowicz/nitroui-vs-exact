@@ -1,7 +1,45 @@
-test "the greeting loads"
-  expect tree has "root"
-  expect text "greeting" == "Hello from Feed Exact."
+test "the feed shows the shipped items"
+  clock data
+  expect tree has "feed-list"
+  expect tree has "row-0"
+  expect state fullyDrawn == false
+  // wait=frame: the next (virtual 60 Hz) frame after the commit that brought the items.
+  clock +20
+  expect state fullyDrawn == true
 
-test "the header's button likes it"
-  tap "like"
-  expect state liked == true
+test "a row pushes its detail, and Like toggles"
+  clock data
+  tap "row-3"
+  clock settle
+  expect text "detail-like" == "Like (128)"
+  tap "detail-like"
+  expect text "detail-like" == "Like (129)"
+  tap "detail-like"
+  expect text "detail-like" == "Like (128)"
+
+test "the form previews and clears"
+  tap "tab-form"
+  type "form-name" "Ada"
+  type "form-email" "a@b.c"
+  type "form-message" "Hi"
+  expect text "form-preview" == "Ada a@b.c: Hi (10 chars)"
+  tap "form-submit"
+  expect state name == ""
+  expect text "form-preview" == " :  (0 chars)"
+
+test "stress operations"
+  tap "tab-stress"
+  tap "stress-create-1k"
+  expect state rows.length == 1000
+  expect text "stress-row-0" == "large brown table"
+  tap "stress-update"
+  expect text "stress-row-0" == "large brown table !!!"
+  tap "stress-swap"
+  expect state rows.1.id == 999
+  expect state rows.998.id == 2
+  tap "stress-clear"
+  expect state rows.length == 0
+  tap "stress-create-10k"
+  expect state rows.length == 10000
+  expect state rows.0.id == 1001
+  expect state stressOp == 5

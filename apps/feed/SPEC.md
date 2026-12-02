@@ -84,10 +84,16 @@ Row (`stress-row-<i>`): height 44, label 16 regular, padding 16 horizontal.
 All markers go through the shared marker module (`packages/marker-<framework>`), whose single API is
 `mark(name: string)`:
 
-- Android: first `FullyDrawn` also calls `Activity.reportFullyDrawn()`; every marker writes a `Trace` section and a
-  logcat line `BENCH_MARK <name> <ms since process start>` (tag `BenchMark`).
+- Android: first `FullyDrawn` also calls `Activity.reportFullyDrawn()`; every marker writes a `Trace` section named
+  `BENCH_<name>` and a logcat line (tag `BenchMark`):
+  `BENCH_MARK <name> <ms since process start> <uptime ms>` where uptime = `SystemClock.uptimeMillis()`.
 - iOS: `os_signpost(.event)` in subsystem `com.bench.marker`, category `bench`, name = marker; plus an `os_log`
-  line `BENCH_MARK <name> <ms since process start>`.
+  line `BENCH_MARK <name> <ms since process start> <uptime ms>` where uptime =
+  `clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1_000_000`.
+- iOS also posts a Darwin notification `com.bench.marker.<name>` (`notify_post`, from `<notify.h>`) after logging,
+  so the XCUITest runner (another process) can wait for a marker without reading logs.
+- The uptime clock is system-wide, so the test process (UiAutomator / XCUITest) can compute tap → marker latency
+  by comparing it with its own reading of the same clock. ms values are integers (or with up to 3 decimals).
 
 ## Accessibility ids
 

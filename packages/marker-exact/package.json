@@ -1,0 +1,11 @@
+{
+  "name": "@bench/marker-exact",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Benchmark markers (apps/feed/SPEC.md \"Markers\") as an Exact module package: one send, mark(name=).",
+  "exports": {
+    ".": "./exact.json",
+    "./apple": "./apple/exact.json",
+    "./android": "./android/exact.json"
+  }
+}

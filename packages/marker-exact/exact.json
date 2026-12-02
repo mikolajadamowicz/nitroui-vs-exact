@@ -1,0 +1,16 @@
+{
+  "kind": "interface",
+  "name": "@bench/marker-exact",
+  "version": "1.0.0",
+  "grants": [],
+  "names": [
+    {
+      "send": "mark",
+      "options": { "name": "string" },
+      "answers": null,
+      "substitute": {
+        "unsupported": ["web", "linux", "windows", "macos", "tvos", "terminal"]
+      }
+    }
+  ]
+}

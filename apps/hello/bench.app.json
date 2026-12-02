@@ -39,12 +39,5 @@
     "memory",
     "size",
     "build"
-  ],
-  "scenarioSteps": {
-    "startup": [
-      {
-        "waitFor": "greeting"
-      }
-    ]
-  }
+  ]
 }

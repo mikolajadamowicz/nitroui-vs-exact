@@ -1,24 +1,204 @@
-// Feed Exact: the view. app.ts answers what it asks for. Colours, fonts,
-// sizes and the safe area are left unsaid, so each platform supplies its own:
-// the header is the navigation bar, its heading the title, its button a bar item.
-shape Greeting
-  text: string
+// Feed (apps/feed/SPEC.md) on Expo Exact: three tabs (Feed, Form, Stress). The Feed tab is a
+// stack whose rows push a Detail. app.ts loads the 1,000 items from the bundled items-1k.json.
+// Benchmark markers go through @bench/marker-exact's one send, `mark(name=)`. Each is called from
+// a task's `after(1, …, wait=frame)`, which runs at the first frame callback after the commit
+// that armed it. See BENCH_NOTES.md.
+use mark from "@bench/marker-exact"
 
 routes nav
-  home "/"
+  tab feed "/"
+    detail "/item/:index"
+  tab form "/form"
+  tab stress "/stress"
 
-component FeedExact
-  resource greeting = greeting("Feed Exact") as shape Greeting
-  state liked = false
-  action like
-    liked = not liked
+shape Item
+  id: string
+  index: number
+  title: string
+  subtitle: string
+  body: string
+  avatar: string
+  likes: number
+
+shape Row
+  id: number
+  label: string
+
+shape Page
+  presented: bool
+
+// The stress row generator (SPEC.md "Stress"): row(id) = { id, label: A[id % 25] C[(id*7) % 11] N[(id*13) % 13] }.
+fn pick(words: string[], i: number): string = match words.at(i) { case some(w) => w, case none => "" }
+fn label(id: number): string = `${pick(["pretty", "large", "big", "small", "tall", "short", "long", "handsome", "plain", "quaint", "clean", "elegant", "easy", "angry", "crazy", "helpful", "mushy", "odd", "unsightly", "adorable", "important", "inexpensive", "cheap", "expensive", "fancy"], id % 25)} ${pick(["red", "yellow", "blue", "green", "pink", "brown", "purple", "brown", "white", "black", "orange"], (id * 7) % 11)} ${pick(["table", "chair", "house", "bbq", "desk", "car", "pony", "cookie", "sandwich", "burger", "pizza", "mouse", "keyboard"], (id * 13) % 13)}`
+fn makeRows(from: number, count: number): Row[] = range(count).map(i => Row(id=from + i, label=label(from + i)))
+fn rowAt(rows: Row[], i: number): Row = match rows.at(i) { case some(r) => r, case none => Row(id=0, label="") }
+fn itemAt(items: Item[], key: string): Item[] = match parseNumber(key) { case some(n) => items.slice(n, n + 1), case none => [] }
+fn detailItem(items: Item[], key: string): Item = match first(itemAt(items, key)) { case some(it) => it, case none => Item(id="", index=-1, title="", subtitle="", body="", avatar="avatar-00.png", likes=0) }
+fn titleOf(items: Item[], key: string): string = match first(itemAt(items, key)) { case some(it) => it.title, case none => "" }
+
+component App
+  // Loaded by app.ts at run time: never baked into the plan (see app.ts).
+  resource items = loadItems() as shape Item[] else empty()
+  resource page = exactPage() as shape Page
+
+  // FullyDrawn, once: the first frame after the commit that put items into feed-list.
+  state fullyDrawn = false
+  action markFullyDrawn
+    mark(name="FullyDrawn")
+    fullyDrawn = true
+  task drawn when page.presented and items.length > 0 and not fullyDrawn
+    after(1, markFullyDrawn, wait=frame)
+
+  // Form.
+  state name = ""
+  state email = ""
+  state message = ""
+  // The spec's literal format: "(<n> chars)" for every n.
+  // exact-accept lower-count-plural
+  derive preview = `${name} ${email}: ${message} (${name.length + email.length + message.length} chars)`
+  action setName(v: string)
+    name = v
+  action setEmail(v: string)
+    email = v
+  action setMessage(v: string)
+    message = v
+  action submit
+    name = ""
+    email = ""
+    message = ""
+
+  // Stress (js-framework-benchmark). Each operation is one assignment of a list expression
+  // (Contract actions have no loops; `range(n).map(…)` builds the rows), and bumps `stressOp`,
+  // whose task marks StressDone at the first frame after that commit.
+  state rows = []
+  state nextId = 1
+  state stressOp = 0
+  action create1k
+    rows = makeRows(nextId, 1000)
+    nextId = nextId + 1000
+    stressOp = stressOp + 1
+  action create10k
+    rows = makeRows(nextId, 10000)
+    nextId = nextId + 10000
+    stressOp = stressOp + 1
+  action updateEvery10th
+    rows = rows.map((r, i) => i % 10 == 0 ? Row(id=r.id, label=r.label + " !!!") : r)
+    stressOp = stressOp + 1
+  action swapRows
+    if rows.length >= 999
+      rows = rows.map((r, i) => i == 1 ? rowAt(rows, 998) : i == 998 ? rowAt(rows, 1) : r)
+    stressOp = stressOp + 1
+  action clearRows
+    rows = []
+    stressOp = stressOp + 1
+  action markStressDone
+    mark(name="StressDone")
+  task stressDone when stressOp > 0 key=stressOp
+    after(1, markStressDone, wait=frame)
+
+  action pickTab(tab: string)
+    nav = select(nav, tab)
+  action follow(url: string)
+    nav = go(nav, url)
+
   view
-    main testId="root" navigationKey=`${top(nav).id}` width="100%" height="100%"
-      for e in stack(nav) key=e.id
-        column navigationKey=`${e.id}` navigationScroll="content" position="absolute" inset=0 display="flex" flex-direction="column"
-          header display="flex" align-items="center"
-            text "Feed Exact" role="heading" aria-level=1 flex=1
-            button press=like aria-label=(liked ? "Unlike" : "Like") testId="like"
-              image (liked ? "symbol:heart-fill" : "symbol:heart")
-          scroll id="content" flex=1 min-height=0 padding=16
-            text greeting.text testId="greeting"
+    main navigationKey=`${top(nav).id}` navigate=follow testId="app" width="100%" height="100%"
+      display="flex" flex-direction="column"
+      column flex=1 min-height=0 position="relative"
+        for t in nav.tabs key=t.name
+          column role="tabpanel" id=`panel-${t.name}` position="absolute" inset=0
+            for e in t.stack key=e.id
+              column navigationKey=`${e.id}` navigationScroll=`content-${e.id}` position="absolute" inset=0
+                display="flex" flex-direction="column"
+                header display="flex" align-items="center"
+                  text (e.name == "feed" ? "Feed" : e.name == "form" ? "Form" : e.name == "stress" ? "Stress" : titleOf(items, e.params.index))
+                    role="heading" aria-level=(e.name == "detail" ? 2 : 1) flex=1
+                if e.name == "feed"
+                  list id=`content-${e.id}` virtualized=true estimated-item-height=73 testId="feed-list"
+                    flex=1 min-height=0 width="100%"
+                    for it in items key=it.id
+                      FeedRow(it=it)
+                else if e.name == "detail"
+                  scroll id=`content-${e.id}` flex=1 min-height=0
+                    Detail(it=detailItem(items, e.params.index))
+                else if e.name == "form"
+                  scroll id=`content-${e.id}` flex=1 min-height=0
+                    column padding=16 gap=12
+                      input value=name input=setName placeholder="Name" aria-label="Name" testId="form-name"
+                      input type="email" value=email input=setEmail placeholder="Email" aria-label="Email" testId="form-email"
+                      textarea value=message input=setMessage placeholder="Message" aria-label="Message" rows=4 testId="form-message"
+                      text preview testId="form-preview"
+                      button press=submit testId="form-submit"
+                        text "Submit"
+                else
+                  column flex=1 min-height=0
+                    row flex-wrap="wrap" gap=8 padding="8px 16px"
+                      button press=create1k testId="stress-create-1k"
+                        text "Create 1,000"
+                      button press=create10k testId="stress-create-10k"
+                        text "Create 10,000"
+                      button press=updateEvery10th testId="stress-update"
+                        text "Update every 10th"
+                      button press=swapRows testId="stress-swap"
+                        text "Swap rows"
+                      button press=clearRows testId="stress-clear"
+                        text "Clear"
+                    list id=`content-${e.id}` virtualized=true estimated-item-height=44 testId="stress-list"
+                      flex=1 min-height=0 width="100%"
+                      for r, i in rows key=r.id
+                        row testId=`stress-row-${i}` height=44 box-sizing="border-box" padding-left=16 padding-right=16 align-items="center"
+                          text r.label font-size=16 font-weight=400
+      row role="tablist" testId="tabs"
+        button role="tab" aria-controls="panel-feed" aria-selected=(nav.tab == "feed") press=pickTab("feed")
+          testId="tab-feed" flex=1
+          image "symbol:list"
+          text "Feed"
+        button role="tab" aria-controls="panel-form" aria-selected=(nav.tab == "form") press=pickTab("form")
+          testId="tab-form" flex=1
+          image "symbol:pencil"
+          text "Form"
+        button role="tab" aria-controls="panel-stress" aria-selected=(nav.tab == "stress") press=pickTab("stress")
+          testId="tab-stress" flex=1
+          image "symbol:speed"
+          text "Stress"
+
+// One feed row (SPEC.md §1): a link that pushes its Detail.
+component FeedRow
+  props
+    it: Item
+  view
+    link href=path("detail", it.index.toString()) testId=`row-${it.index}` aria-label=`${it.title}, ${it.subtitle}` width="100%"
+      column width="100%"
+        row width="100%" box-sizing="border-box" padding-top=12 padding-bottom=12 padding-left=16 padding-right=16 gap=12 align-items="center"
+          image `assets/avatars/${it.avatar}` alt="" width=48 height=48 flex-shrink=0 border-radius=24 object-fit="cover"
+          column flex=1 min-width=0
+            // SPEC.md's literal colours (#666 grey, a light hairline), the same in every framework.
+            text it.title font-size=16 font-weight=600 white-space="nowrap" overflow="hidden" text-overflow="ellipsis"
+            // exact-accept lower-colour-one-scheme
+            text it.subtitle font-size=14 font-weight=400 color="#666666" line-clamp=2 text-overflow="ellipsis"
+          // exact-accept lower-colour-one-scheme
+          text `♥ ${it.likes}` flex-shrink=0 font-size=13 font-weight=400 color="#666666"
+        // exact-accept lower-colour-one-scheme
+        box height=0.5 width="100%" background-color="#C6C6C8"
+
+// The pushed Detail (SPEC.md §2). DetailShown is marked at the first frame after the commit
+// that mounted this content.
+component Detail
+  props
+    it: Item
+  state liked = false
+  action toggleLike
+    liked = not liked
+  action markShown
+    mark(name="DetailShown")
+  task shown mount
+    after(1, markShown, wait=frame)
+  view
+    column padding=16 gap=12 align-items="center"
+      image `assets/avatars/${it.avatar}` alt="" width=160 height=160 border-radius=80 object-fit="cover"
+      column width="100%" gap=8
+        text it.title font-size=22 font-weight=600
+        text it.subtitle font-size=16
+        text it.body font-size=16 font-weight=400
+      button press=toggleLike testId="detail-like"
+        text `Like (${it.likes + (liked ? 1 : 0)})`

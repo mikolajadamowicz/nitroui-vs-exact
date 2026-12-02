@@ -1,0 +1,14 @@
+{
+  "kind": "implementation",
+  "implements": "@bench/marker-exact@^1.0",
+  "platform": "apple",
+  "targets": ["ios"],
+  "shapes": {},
+  "options": {},
+  "names": [],
+  "views": [],
+  "hatches": [],
+  "sources": { "swift": ["Marker.swift"] },
+  "artifacts": [],
+  "class": "BenchMarkerModule"
+}
