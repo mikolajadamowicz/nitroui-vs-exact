@@ -1,0 +1,7 @@
+{
+  "name": "FeedNitro",
+  "modules": [
+    "Modules/*",
+    "node_modules/nitro-ui-glass"
+  ]
+}

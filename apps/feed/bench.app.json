@@ -1,0 +1,41 @@
+{
+  "$schema": "../../bench/schema/bench.app.schema.json",
+  "name": "feed",
+  "description": "Feed (1k rows from bundled JSON) + detail push + form + js-framework-benchmark style stress table. See SPEC.md.",
+  "frameworks": {
+    "nitroui": {
+      "path": "nitroui",
+      "ios": { "bundleId": "com.bench.feed.nitroui" },
+      "android": { "package": "com.bench.feed.nitroui", "activity": "com.example.feednitro.MainActivity" }
+    },
+    "exact": {
+      "path": "exact",
+      "ios": { "bundleId": "com.bench.feed.exact" },
+      "android": { "package": "com.bench.feed.exact", "activity": "dev.exact.app.MainActivity" }
+    },
+    "expo": {
+      "path": "expo",
+      "ios": { "bundleId": "com.bench.feed.expo" },
+      "android": { "package": "com.bench.feed.expo", "activity": "com.bench.feed.expo.MainActivity" }
+    }
+  },
+  "markers": ["FullyDrawn", "DetailShown", "StressDone"],
+  "fullyDrawnMarker": "FullyDrawn",
+  "scenarios": ["startup", "scroll", "stress", "navigation", "input", "memory", "size", "build"],
+  "scenarioSteps": {
+    "startup": [{ "waitFor": "row-0" }],
+    "scroll": [{ "waitFor": "feed-list" }, { "fling": "feed-list", "direction": "down", "times": 10 }, { "fling": "feed-list", "direction": "up", "times": 10 }],
+    "navigation": [{ "tap": "row-3" }, { "waitMarker": "DetailShown" }, { "back": true }, { "waitFor": "feed-list" }],
+    "input": [{ "tap": "tab-form" }, { "type": "form-name", "text": "The quick brown fox jumps over the lazy dog" }, { "waitFor": "form-preview" }],
+    "stress": [
+      { "tap": "tab-stress" },
+      { "tap": "stress-create-1k", "waitMarker": "StressDone" },
+      { "tap": "stress-update", "waitMarker": "StressDone" },
+      { "tap": "stress-swap", "waitMarker": "StressDone" },
+      { "tap": "stress-clear", "waitMarker": "StressDone" },
+      { "tap": "stress-create-10k", "waitMarker": "StressDone" },
+      { "fling": "stress-list", "direction": "down", "times": 10 },
+      { "tap": "stress-clear", "waitMarker": "StressDone" }
+    ]
+  }
+}

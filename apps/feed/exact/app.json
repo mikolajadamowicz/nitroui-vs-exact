@@ -1,0 +1,29 @@
+{
+  "host": {
+    "web": {},
+    "ios": {
+      "minimumOS": "17.0",
+      "deviceFamily": [
+        "iphone",
+        "ipad"
+      ]
+    },
+    "android": {}
+  },
+  "deploy": {
+    "store": {
+      "web": "0",
+      "ios": "0"
+    }
+  },
+  "$schema": ".exact/checkout/scripts/app.schema.json",
+  "name": "Feed Exact",
+  "short_name": "Feed Exact",
+  "id": "com.bench.feed.exact",
+  "start_url": "/",
+  "display": "standalone",
+  "app": {
+    "id": "com.bench.feed.exact",
+    "name": "Feed Exact"
+  }
+}

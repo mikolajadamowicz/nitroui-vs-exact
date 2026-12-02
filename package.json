@@ -1,0 +1,13 @@
+{
+  "name": "nitroui-vs-exact",
+  "private": true,
+  "type": "module",
+  "description": "Benchmark harness comparing NitroUI, Expo Exact and an Expo/React Native baseline on iOS and Android.",
+  "scripts": {
+    "bench": "bun bench/runner/cli.ts",
+    "report": "bun report/build.ts",
+    "fixtures": "bun apps/feed/data/gen.ts && bun tools/sync-fixtures.ts",
+    "fixtures:check": "bun tools/sync-fixtures.ts --check"
+  },
+  "engines": { "bun": ">=1.4.2" }
+}

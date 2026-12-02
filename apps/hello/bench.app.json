@@ -1,0 +1,50 @@
+{
+  "$schema": "../../bench/schema/bench.app.schema.json",
+  "name": "hello",
+  "description": "Each framework's starter template with one greeting screen. Measures framework boot cost only.",
+  "frameworks": {
+    "nitroui": {
+      "path": "nitroui",
+      "ios": {
+        "bundleId": "com.bench.hello.nitroui"
+      },
+      "android": {
+        "package": "com.bench.hello.nitroui",
+        "activity": "com.example.hellonitro.MainActivity"
+      }
+    },
+    "exact": {
+      "path": "exact",
+      "ios": {
+        "bundleId": "com.bench.hello.exact"
+      },
+      "android": {
+        "package": "com.bench.hello.exact",
+        "activity": "dev.exact.app.MainActivity"
+      }
+    },
+    "expo": {
+      "path": "expo",
+      "ios": {
+        "bundleId": "com.bench.hello.expo"
+      },
+      "android": {
+        "package": "com.bench.hello.expo",
+        "activity": "com.bench.hello.expo.MainActivity"
+      }
+    }
+  },
+  "scenarios": [
+    "startup",
+    "memory",
+    "size",
+    "build"
+  ],
+  "scenarioSteps": {
+    "startup": [
+      {
+        "waitFor": "greeting"
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bench.app.schema.json",
+  "title": "Benchmark app manifest",
+  "description": "One per apps/<app>/. The runner discovers these; adding an app needs no harness code.",
+  "type": "object",
+  "required": ["name", "description", "frameworks", "scenarios"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "description": { "type": "string" },
+    "frameworks": {
+      "type": "object",
+      "description": "Implementations that exist for this app. Keys are framework adapters in bench/runner/frameworks/.",
+      "minProperties": 1,
+      "propertyNames": { "enum": ["nitroui", "exact", "expo"] },
+      "additionalProperties": { "$ref": "#/$defs/implementation" }
+    },
+    "markers": {
+      "type": "array",
+      "description": "Marker names the app emits through its marker module (e.g. FullyDrawn).",
+      "items": { "type": "string" }
+    },
+    "fullyDrawnMarker": {
+      "type": "string",
+      "description": "Marker that defines time-to-full-display for startup. Omit to measure first frame only."
+    },
+    "scenarios": {
+      "type": "array",
+      "items": { "enum": ["startup", "scroll", "stress", "navigation", "input", "memory", "size", "build"] }
+    },
+    "scenarioSteps": {
+      "type": "object",
+      "description": "Declarative UI steps per scenario, executed by the Android Macrobenchmark and iOS XCUITest harnesses.",
+      "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/step" } }
+    }
+  },
+  "$defs": {
+    "implementation": {
+      "type": "object",
+      "required": ["path", "ios", "android"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "description": "Directory relative to the manifest." },
+        "ios": {
+          "type": "object",
+          "required": ["bundleId"],
+          "additionalProperties": false,
+          "properties": { "bundleId": { "type": "string" } }
+        },
+        "android": {
+          "type": "object",
+          "required": ["package", "activity"],
+          "additionalProperties": false,
+          "properties": {
+            "package": { "type": "string" },
+            "activity": { "type": "string", "description": "Fully qualified launcher activity class." }
+          }
+        },
+        "notes": { "type": "string", "description": "Deviations from the spec, if any (must be documented)." }
+      }
+    },
+    "step": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 3,
+      "additionalProperties": false,
+      "properties": {
+        "tap": { "type": "string", "description": "Accessibility id (testID / accessibilityIdentifier / testId)." },
+        "fling": { "type": "string", "description": "Accessibility id of a scrollable to fling." },
+        "direction": { "enum": ["up", "down"] },
+        "times": { "type": "integer", "minimum": 1 },
+        "type": { "type": "string", "description": "Accessibility id of a text field to type into." },
+        "text": { "type": "string" },
+        "waitFor": { "type": "string", "description": "Accessibility id that must become visible." },
+        "waitMarker": { "type": "string", "description": "Marker name to wait for (signpost / logcat)." },
+        "back": { "type": "boolean" },
+        "pauseMs": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
