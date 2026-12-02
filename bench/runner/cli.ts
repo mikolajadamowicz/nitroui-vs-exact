@@ -40,6 +40,7 @@ Options
       --rounds <n>                  split iterations into rounds with rotated order (default 3)
       --warmups <n>                 discarded first iterations, am-start method (default 2)
       --method macro|shell          Android startup: Macrobenchmark (default) or am start -W
+      --compilation partial|none|full  Android: Macrobenchmark CompilationMode (default partial = baseline profile if shipped)
       --run <id>                    append to an existing results/<id>/ (default: new run)
       --device <id>                 adb serial / simulator UDID or name (default: auto)
       --rebuild                     rebuild artifacts even if cached
@@ -55,6 +56,7 @@ const { values, positionals } = parseArgs({
     rounds: { type: 'string', default: '3' },
     warmups: { type: 'string', default: '2' },
     method: { type: 'string', default: 'macro' },
+    compilation: { type: 'string', default: 'partial' },
     run: { type: 'string' },
     device: { type: 'string' },
     rebuild: { type: 'boolean', default: false },
@@ -79,6 +81,7 @@ function suiteOpts(platform: Platform): SuiteOpts {
     warmups: Number(values.warmups),
     rebuild: values.rebuild!,
     method: values.method,
+    compilation: values.compilation,
     device: platform === 'android' ? androidSerial(values.device) : simulatorUdid(values.device),
   }
 }

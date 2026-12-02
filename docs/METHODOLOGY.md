@@ -15,7 +15,9 @@
 1. **Release builds only** for performance and size, signed with a debug key.
 2. **Android**: `arm64-v8a` only, `minSdk 31` for every app. Before measuring, the runner AOT-compiles each app with
    `cmd package compile -m speed-profile` (`--method shell`), or Macrobenchmark applies `CompilationMode.Partial`
-   (baseline profile if the app ships one, like a Play Store install).
+   (baseline profile if the app ships one, like a Play Store install). NitroUI's template ships
+   `assets/dexopt/baseline.prof`; whether an app ships one is part of what the framework gives you, so it is used.
+   `--compilation none|full` removes that difference when needed.
 3. **Same data, same assets**: `apps/feed/data/` is generated once and copied into each app (`bun run fixtures:check`).
 4. **App code supplies the data.** In every framework, JS/TS reads the bundled JSON. Exact can bake resource answers into
    its compiled plan at build time, which would put the rows into the first frame with no TypeScript running. The feed

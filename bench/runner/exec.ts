@@ -32,7 +32,7 @@ export function run(cmd: string[], opts: RunOptions = {}): { code: number; stdou
 export function runLive(cmd: string[], opts: RunOptions = {}): { code: number; ms: number; output: string } {
   const started = performance.now()
   console.log(`$ ${cmd.join(' ')}${opts.cwd ? `   (in ${opts.cwd})` : ''}`)
-  const res = spawnSync('sh', ['-c', `${cmd.map(shellQuote).join(' ')} 2>&1 | tee /dev/stderr`], {
+  const res = spawnSync('bash', ['-o', 'pipefail', '-c', `${cmd.map(shellQuote).join(' ')} 2>&1 | tee /dev/stderr`], {
     cwd: opts.cwd,
     env: { ...process.env, ...opts.env } as NodeJS.ProcessEnv,
     encoding: 'utf8',

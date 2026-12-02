@@ -19,8 +19,8 @@ export function scenario(ctx: RunContext, platform: Platform, all: Target[], nam
     if (platform === 'android') {
       android.install(o.device, artifact)
       android.compileSpeedProfile(o.device, t.impl.android.package)
-      for (const res of runMacrobenchmark(t, { serial: o.device, testClass: 'ScenarioBenchmark', scenario: name, iterations: o.iterations, rawDir: ctx.raw(`${name}-android-${t.app.name}-${t.framework}`) })) {
-        for (const [k, v] of Object.entries(res.metrics)) rows.push({ ...base, metric: k, unit: /Kb$/.test(k) ? 'kB' : /Count/.test(k) ? 'count' : 'ms', values: v, method: 'macrobenchmark' })
+      for (const res of runMacrobenchmark(t, { serial: o.device, testClass: 'ScenarioBenchmark', scenario: name, iterations: o.iterations, compilation: o.compilation, rawDir: ctx.raw(`${name}-android-${t.app.name}-${t.framework}`) })) {
+        for (const [k, v] of Object.entries(res.metrics)) rows.push({ ...base, metric: k, unit: /Kb$/.test(k) ? 'kB' : /Count/.test(k) ? 'count' : 'ms', values: v, method: `macrobenchmark(${o.compilation ?? 'partial'})` })
         for (const [k, v] of Object.entries(res.latency)) rows.push({ ...base, metric: `latency:${k}`, unit: 'ms', values: v, method: 'uiautomator+marker' })
       }
     } else {

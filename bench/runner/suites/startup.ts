@@ -7,7 +7,7 @@ import * as ios from '../platforms/ios'
 import type { RunContext, Row } from '../results'
 import { dropWarmups } from '../stats'
 
-export type SuiteOpts = { iterations: number; rounds: number; warmups: number; rebuild: boolean; device: string; method?: string }
+export type SuiteOpts = { iterations: number; rounds: number; warmups: number; rebuild: boolean; device: string; method?: string; compilation?: string }
 
 /** Rotates the order each round so slow drift (thermals, background work) is spread over all targets. */
 export function rounds<T>(items: T[], n: number): T[][] {
@@ -47,11 +47,11 @@ export function startup(ctx: RunContext, platform: Platform, targets: Target[], 
         const mem = android.memInfo(o.device, t.impl.android.package)
         if (mem.pssKB) push(t, 'pssAfterStart', 'kB', [mem.pssKB], 'dumpsys', 'cold')
       } else if (platform === 'android') {
-        for (const res of runMacrobenchmark(t, { serial: o.device, testClass: 'StartupBenchmark', iterations: perRound, rawDir: ctx.raw(`startup-android-${t.app.name}-${t.framework}-r${r}`) })) {
+        for (const res of runMacrobenchmark(t, { serial: o.device, testClass: 'StartupBenchmark', iterations: perRound, compilation: o.compilation, rawDir: ctx.raw(`startup-android-${t.app.name}-${t.framework}-r${r}`) })) {
           const mode = res.name.replace('startup', '').toLowerCase()
           for (const [k, v] of Object.entries(res.metrics)) {
             const metric = k === 'timeToInitialDisplayMs' ? 'ttid' : k === 'timeToFullDisplayMs' ? 'ttfd' : k
-            push(t, metric, /Kb$/.test(k) ? 'kB' : 'ms', v, 'macrobenchmark', mode)
+            push(t, metric, /Kb$/.test(k) ? 'kB' : 'ms', v, `macrobenchmark(${o.compilation ?? 'partial'})`, mode)
           }
         }
       } else {
