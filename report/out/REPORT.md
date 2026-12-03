@@ -1,15 +1,63 @@
 # Benchmark report
 
+### Environment `37e92ff69686`
+
+```
+Host: MacBook Pro (Mac17,9), Apple M5 Pro, 5P+10E cores, 48 GB RAM, macOS 26.7.3 (25G342), power: AC, low power: off, thermal: nominal
+Frameworks: NitroUI 0.2.1, Exact db40227e4727 (2026-12-02), Expo 58.1.0 / RN 0.88.1
+Repo: f9abc80ce435   Environment fingerprint: 37e92ff69686
+```
+
+Runs: `2026-12-03-12-47-inv-0431-mikolaj-adamowicz`, `2026-12-03-15-09-inv-0431-mikolaj-adamowicz`, `2026-12-03-16-49-inv-0431-mikolaj-adamowicz`
+
+> Simulator/emulator numbers: compare frameworks with each other, not with real-device figures.
+
+| feed · android | NitroUI | Exact | Expo (RN) | method |
+|---|---:|---:|---:|---|
+| APK size (arm64, release) | 39.52 MB | 29.28 MB | **28.25 MB** | artifact |
+| Clean release build | **38.6 s <sub>p90 43.1 s</sub>** | 392.4 s <sub>p90 410.5 s</sub> | 69.0 s <sub>p90 73.5 s</sub> | wall-clock |
+| Incremental release build | 4800.2 ms <sub>p90 6458 ms</sub> | 132.1 s <sub>p90 132.8 s</sub> | **3338.8 ms <sub>p90 3371.1 ms</sub>** | wall-clock |
+
+| heavy-list · android | NitroUI | Exact | Expo (RN) | method |
+|---|---:|---:|---:|---|
+| Clean release build | **33.9 s <sub>p90 34.9 s</sub>** | 355.2 s <sub>p90 364.8 s</sub> | 67.3 s <sub>p90 67.4 s</sub> | wall-clock |
+| Incremental release build | **2242 ms <sub>p90 2261.7 ms</sub>** | 131.1 s <sub>p90 135.5 s</sub> | 3084.3 ms <sub>p90 3111.1 ms</sub> | wall-clock |
+
+| hello · android | NitroUI | Exact | Expo (RN) | method |
+|---|---:|---:|---:|---|
+| APK size (arm64, release) | 39.23 MB | 28.91 MB | **23.11 MB** | artifact |
+| Clean release build | **29.7 s <sub>p90 30.6 s</sub>** | 405.5 s <sub>p90 419.2 s</sub> | 48.2 s <sub>p90 49.1 s</sub> | wall-clock |
+| Incremental release build | **2169.8 ms <sub>p90 2180.3 ms</sub>** | 141.1 s <sub>p90 143.0 s</sub> | 2896.6 ms <sub>p90 2948 ms</sub> | wall-clock |
+
+| feed · ios | NitroUI | Exact | Expo (RN) | method |
+|---|---:|---:|---:|---|
+| IPA size (device, release, zipped) | **5.48 MB** | 11.98 MB | 9.37 MB | artifact |
+| Installed .app size | **21.29 MB** | 24.60 MB | 32.65 MB | artifact |
+| Clean release build | 250.8 s <sub>p90 257.3 s</sub> | 209.8 s <sub>p90 211.1 s</sub> | **137.3 s <sub>p90 142.2 s</sub>** | wall-clock |
+| Incremental release build | **8153.7 ms <sub>p90 8235.4 ms</sub>** | 13.7 s <sub>p90 13.8 s</sub> | 13.9 s <sub>p90 13.9 s</sub> | wall-clock |
+
+| heavy-list · ios | NitroUI | Exact | Expo (RN) | method |
+|---|---:|---:|---:|---|
+| Clean release build | 231.5 s <sub>p90 239.4 s</sub> | 182.1 s <sub>p90 183.5 s</sub> | **129.1 s <sub>p90 129.9 s</sub>** | wall-clock |
+| Incremental release build | **10.2 s <sub>p90 10.4 s</sub>** | 78.1 s <sub>p90 78.2 s</sub> | 16.1 s <sub>p90 16.4 s</sub> | wall-clock |
+
+| hello · ios | NitroUI | Exact | Expo (RN) | method |
+|---|---:|---:|---:|---|
+| IPA size (device, release, zipped) | **5.32 MB** | 10.02 MB | 8.52 MB | artifact |
+| Installed .app size | 20.69 MB | **20.34 MB** | 29.72 MB | artifact |
+| Clean release build | 241.0 s <sub>p90 250.2 s</sub> | 210.3 s <sub>p90 216.6 s</sub> | **109.9 s <sub>p90 111.7 s</sub>** | wall-clock |
+| Incremental release build | **9087.4 ms <sub>p90 9283.8 ms</sub>** | 14.0 s <sub>p90 14.3 s</sub> | 12.6 s <sub>p90 13.0 s</sub> | wall-clock |
+
 ### Environment `b60294c3a23e`
 
 ```
 Host: MacBook Pro (Mac17,9), Apple M5 Pro, 5P+10E cores, 48 GB RAM, macOS 26.7.3 (25G342), power: AC, low power: off, thermal: nominal
 iOS Simulator: iPhone 18 Pro "bench-iphone", iOS 27.2 (24B8117), Xcode 27.2 (27B52)
 Frameworks: NitroUI 0.2.1, Exact db40227e4727 (2026-12-02), Expo 58.1.0 / RN 0.88.1
-Repo: c37e338e5989 (dirty)   Environment fingerprint: b60294c3a23e
+Repo: f9abc80ce435   Environment fingerprint: b60294c3a23e
 ```
 
-Runs: `2026-12-03-12-20-inv-0431-mikolaj-adamowicz`, `2026-12-03-12-50-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-08-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-19-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-21-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-33-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-46-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-56-inv-0431-mikolaj-adamowicz`, `2026-12-03-14-00-inv-0431-mikolaj-adamowicz`
+Runs: `2026-12-03-12-20-inv-0431-mikolaj-adamowicz`, `2026-12-03-12-50-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-08-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-19-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-21-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-33-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-46-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-56-inv-0431-mikolaj-adamowicz`, `2026-12-03-14-00-inv-0431-mikolaj-adamowicz`, `2026-12-03-16-16-inv-0431-mikolaj-adamowicz`
 
 > Simulator/emulator numbers: compare frameworks with each other, not with real-device figures.
 
@@ -36,39 +84,25 @@ Runs: `2026-12-03-12-20-inv-0431-mikolaj-adamowicz`, `2026-12-03-12-50-inv-0431-
 
 | feed · ios | NitroUI | Exact | Expo (RN) | method |
 |---|---:|---:|---:|---|
-| Launch → first frame (TTID) | 1541.5 ms <sub>p90 1580.1 ms</sub> | 1549.9 ms <sub>p90 1566.2 ms</sub> | **1509.3 ms <sub>p90 1526.7 ms</sub>** | xctest |
-| Launch → fully drawn (TTFD) | **1809.5 ms <sub>p90 2099.6 ms</sub>** | 1905.3 ms <sub>p90 2038.2 ms</sub> | 2561.3 ms <sub>p90 2754.8 ms</sub> | xctest+marker |
-| Resume from background | 321.7 ms <sub>p90 333.9 ms</sub> | 317.5 ms <sub>p90 325.4 ms</sub> | **297.8 ms <sub>p90 319.7 ms</sub>** | xctest |
+| Launch → first frame (TTID) | 1604.7 ms <sub>p90 1748 ms</sub> | **1595.9 ms <sub>p90 1633.4 ms</sub>** | 1596.4 ms <sub>p90 1817.1 ms</sub> | xctest |
+| Launch → fully drawn (TTFD) | **1818.3 ms <sub>p90 1965.5 ms</sub>** | 1944.2 ms <sub>p90 2166.4 ms</sub> | 2707.7 ms <sub>p90 2871.1 ms</sub> | xctest+marker |
+| Resume from background | 324.5 ms <sub>p90 335.3 ms</sub> | 317.2 ms <sub>p90 328.7 ms</sub> | **303.4 ms <sub>p90 310.4 ms</sub>** | xctest |
 | Stress: create 1,000 rows | 157.5 ms <sub>p90 168.4 ms</sub> | 147.4 ms <sub>p90 160.2 ms</sub> | **138.6 ms <sub>p90 147.2 ms</sub>** | xcuitest+marker |
 | Stress: create 10,000 rows | 165 ms <sub>p90 171.5 ms</sub> | 161.2 ms <sub>p90 163.5 ms</sub> | **137.3 ms <sub>p90 146.2 ms</sub>** | xcuitest+marker |
 | Stress: update every 10th | 153.7 ms <sub>p90 170.4 ms</sub> | **142.5 ms <sub>p90 146.5 ms</sub>** | 151.9 ms <sub>p90 156.5 ms</sub> | xcuitest+marker |
 | Stress: swap rows | 159.6 ms <sub>p90 169.5 ms</sub> | **141.9 ms <sub>p90 144.3 ms</sub>** | 148.6 ms <sub>p90 154.8 ms</sub> | xcuitest+marker |
 | Stress: clear | 268.7 ms <sub>p90 377.4 ms</sub> | **200.8 ms <sub>p90 368.9 ms</sub>** | 254.3 ms <sub>p90 369.6 ms</sub> | xcuitest+marker |
 
+| heavy-list · ios | NitroUI | Exact | Expo (RN) | method |
+|---|---:|---:|---:|---|
+| Launch → first frame (TTID) | **1558.6 ms <sub>p90 1598.7 ms</sub>** | 1676.1 ms <sub>p90 1700.4 ms</sub> | 1663.1 ms <sub>p90 1968.3 ms</sub> | xctest |
+| Launch → fully drawn (TTFD) | **2001.1 ms <sub>p90 2654.7 ms</sub>** | 2236.4 ms <sub>p90 3294 ms</sub> | 2627.2 ms <sub>p90 3031.7 ms</sub> | xctest+marker |
+| Resume from background | 305.2 ms <sub>p90 319.8 ms</sub> | **296.6 ms <sub>p90 312.1 ms</sub>** | 370.4 ms <sub>p90 399.4 ms</sub> | xctest |
+
 | hello · ios | NitroUI | Exact | Expo (RN) | method |
 |---|---:|---:|---:|---|
-| Launch → first frame (TTID) | **1495 ms <sub>p90 1514.4 ms</sub>** | 1542.8 ms <sub>p90 1549.4 ms</sub> | 1502.4 ms <sub>p90 1517.3 ms</sub> | xctest |
-| Resume from background | 307.7 ms <sub>p90 321.6 ms</sub> | 305.7 ms <sub>p90 320.2 ms</sub> | **285.1 ms <sub>p90 294.8 ms</sub>** | xctest |
-
-### Environment `37e92ff69686`
-
-```
-Host: MacBook Pro (Mac17,9), Apple M5 Pro, 5P+10E cores, 48 GB RAM, macOS 26.7.3 (25G342), power: AC, low power: off, thermal: nominal
-Frameworks: NitroUI 0.2.1, Exact db40227e4727 (2026-12-02), Expo 58.1.0 / RN 0.88.1
-Repo: f40f5c8b0b8a (dirty)   Environment fingerprint: 37e92ff69686
-```
-
-Runs: `2026-12-03-12-47-inv-0431-mikolaj-adamowicz`
-
-> Simulator/emulator numbers: compare frameworks with each other, not with real-device figures.
-
-| feed · android | NitroUI | Exact | Expo (RN) | method |
-|---|---:|---:|---:|---|
-| APK size (arm64, release) | 39.52 MB | 29.28 MB | **28.25 MB** | artifact |
-
-| hello · android | NitroUI | Exact | Expo (RN) | method |
-|---|---:|---:|---:|---|
-| APK size (arm64, release) | 39.23 MB | 28.91 MB | **23.11 MB** | artifact |
+| Launch → first frame (TTID) | **1530.4 ms <sub>p90 1590.7 ms</sub>** | 1595.3 ms <sub>p90 1664.8 ms</sub> | 1629.2 ms <sub>p90 1678.5 ms</sub> | xctest |
+| Resume from background | 312.5 ms <sub>p90 321 ms</sub> | 321.3 ms <sub>p90 330.8 ms</sub> | **306.6 ms <sub>p90 323.1 ms</sub>** | xctest |
 
 ### Environment `3be436c9b7ab`
 

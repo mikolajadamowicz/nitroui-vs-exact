@@ -1,0 +1,830 @@
+[
+  {
+    "suite": "build",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      44277.360583999995,
+      32858.030541
+    ],
+    "stats": {
+      "n": 2,
+      "median": 38567.7,
+      "p90": 43135.43,
+      "mean": 38567.7,
+      "stddev": 8074.69,
+      "min": 32858.03,
+      "max": 44277.36
+    }
+  },
+  {
+    "suite": "build",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      6872.494250000003,
+      2727.8977920000034
+    ],
+    "stats": {
+      "n": 2,
+      "median": 4800.2,
+      "p90": 6458.03,
+      "mean": 4800.2,
+      "stddev": 2930.67,
+      "min": 2727.9,
+      "max": 6872.49
+    }
+  },
+  {
+    "suite": "build",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      414993.6715,
+      369903.8318749999
+    ],
+    "stats": {
+      "n": 2,
+      "median": 392448.75,
+      "p90": 410484.69,
+      "mean": 392448.75,
+      "stddev": 31883.33,
+      "min": 369903.83,
+      "max": 414993.67
+    }
+  },
+  {
+    "suite": "build",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      132967.88025,
+      131281.95354200003
+    ],
+    "stats": {
+      "n": 2,
+      "median": 132124.92,
+      "p90": 132799.29,
+      "mean": 132124.92,
+      "stddev": 1192.13,
+      "min": 131281.95,
+      "max": 132967.88
+    }
+  },
+  {
+    "suite": "build",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      74573.20437499997,
+      63422.69187500002
+    ],
+    "stats": {
+      "n": 2,
+      "median": 68997.95,
+      "p90": 73458.15,
+      "mean": 68997.95,
+      "stddev": 7884.6,
+      "min": 63422.69,
+      "max": 74573.2
+    }
+  },
+  {
+    "suite": "build",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      3298.4266669999342,
+      3379.157750000013
+    ],
+    "stats": {
+      "n": 2,
+      "median": 3338.79,
+      "p90": 3371.08,
+      "mean": 3338.79,
+      "stddev": 57.09,
+      "min": 3298.43,
+      "max": 3379.16
+    }
+  },
+  {
+    "suite": "build",
+    "app": "heavy-list",
+    "framework": "nitroui",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      35143.23116600001,
+      32568.211125000147
+    ],
+    "stats": {
+      "n": 2,
+      "median": 33855.72,
+      "p90": 34885.73,
+      "mean": 33855.72,
+      "stddev": 1820.81,
+      "min": 32568.21,
+      "max": 35143.23
+    }
+  },
+  {
+    "suite": "build",
+    "app": "heavy-list",
+    "framework": "nitroui",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      2217.2248330002185,
+      2266.689207999967
+    ],
+    "stats": {
+      "n": 2,
+      "median": 2241.96,
+      "p90": 2261.74,
+      "mean": 2241.96,
+      "stddev": 34.98,
+      "min": 2217.22,
+      "max": 2266.69
+    }
+  },
+  {
+    "suite": "build",
+    "app": "heavy-list",
+    "framework": "exact",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      367158.24199999985,
+      343305.9164999998
+    ],
+    "stats": {
+      "n": 2,
+      "median": 355232.08,
+      "p90": 364773.01,
+      "mean": 355232.08,
+      "stddev": 16866.14,
+      "min": 343305.92,
+      "max": 367158.24
+    }
+  },
+  {
+    "suite": "build",
+    "app": "heavy-list",
+    "framework": "exact",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      136599.1119580001,
+      125571.4377919999
+    ],
+    "stats": {
+      "n": 2,
+      "median": 131085.27,
+      "p90": 135496.34,
+      "mean": 131085.27,
+      "stddev": 7797.74,
+      "min": 125571.44,
+      "max": 136599.11
+    }
+  },
+  {
+    "suite": "build",
+    "app": "heavy-list",
+    "framework": "expo",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      67320.06670799991,
+      67360.36604199978
+    ],
+    "stats": {
+      "n": 2,
+      "median": 67340.22,
+      "p90": 67356.34,
+      "mean": 67340.22,
+      "stddev": 28.5,
+      "min": 67320.07,
+      "max": 67360.37
+    }
+  },
+  {
+    "suite": "build",
+    "app": "heavy-list",
+    "framework": "expo",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      3117.7415000000037,
+      3050.892417000141
+    ],
+    "stats": {
+      "n": 2,
+      "median": 3084.32,
+      "p90": 3111.06,
+      "mean": 3084.32,
+      "stddev": 47.27,
+      "min": 3050.89,
+      "max": 3117.74
+    }
+  },
+  {
+    "suite": "build",
+    "app": "hello",
+    "framework": "nitroui",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      30836.499917000066,
+      28504.300083999988
+    ],
+    "stats": {
+      "n": 2,
+      "median": 29670.4,
+      "p90": 30603.28,
+      "mean": 29670.4,
+      "stddev": 1649.11,
+      "min": 28504.3,
+      "max": 30836.5
+    }
+  },
+  {
+    "suite": "build",
+    "app": "hello",
+    "framework": "nitroui",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      2156.7878749999218,
+      2182.8622079999186
+    ],
+    "stats": {
+      "n": 2,
+      "median": 2169.83,
+      "p90": 2180.25,
+      "mean": 2169.83,
+      "stddev": 18.44,
+      "min": 2156.79,
+      "max": 2182.86
+    }
+  },
+  {
+    "suite": "build",
+    "app": "hello",
+    "framework": "exact",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      388433.63079200033,
+      422606.24750000006
+    ],
+    "stats": {
+      "n": 2,
+      "median": 405519.94,
+      "p90": 419188.99,
+      "mean": 405519.94,
+      "stddev": 24163.69,
+      "min": 388433.63,
+      "max": 422606.25
+    }
+  },
+  {
+    "suite": "build",
+    "app": "hello",
+    "framework": "exact",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      138839.61508399993,
+      143439.1540409997
+    ],
+    "stats": {
+      "n": 2,
+      "median": 141139.38,
+      "p90": 142979.2,
+      "mean": 141139.38,
+      "stddev": 3252.37,
+      "min": 138839.62,
+      "max": 143439.15
+    }
+  },
+  {
+    "suite": "build",
+    "app": "hello",
+    "framework": "expo",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      49357.05745799979,
+      47027.88829200016
+    ],
+    "stats": {
+      "n": 2,
+      "median": 48192.47,
+      "p90": 49124.14,
+      "mean": 48192.47,
+      "stddev": 1646.97,
+      "min": 47027.89,
+      "max": 49357.06
+    }
+  },
+  {
+    "suite": "build",
+    "app": "hello",
+    "framework": "expo",
+    "platform": "android",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      2960.8207919998094,
+      2832.3655829997733
+    ],
+    "stats": {
+      "n": 2,
+      "median": 2896.59,
+      "p90": 2947.98,
+      "mean": 2896.59,
+      "stddev": 90.83,
+      "min": 2832.37,
+      "max": 2960.82
+    }
+  },
+  {
+    "suite": "build",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      258970.35904099979,
+      242544.2253750004
+    ],
+    "stats": {
+      "n": 2,
+      "median": 250757.29,
+      "p90": 257327.75,
+      "mean": 250757.29,
+      "stddev": 11615.03,
+      "min": 242544.23,
+      "max": 258970.36
+    }
+  },
+  {
+    "suite": "build",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      8051.610833000392,
+      8255.785708999261
+    ],
+    "stats": {
+      "n": 2,
+      "median": 8153.7,
+      "p90": 8235.37,
+      "mean": 8153.7,
+      "stddev": 144.37,
+      "min": 8051.61,
+      "max": 8255.79
+    }
+  },
+  {
+    "suite": "build",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      208283.56458400004,
+      211397.9290419994
+    ],
+    "stats": {
+      "n": 2,
+      "median": 209840.75,
+      "p90": 211086.49,
+      "mean": 209840.75,
+      "stddev": 2202.19,
+      "min": 208283.56,
+      "max": 211397.93
+    }
+  },
+  {
+    "suite": "build",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      13823.361333000474,
+      13496.463291000575
+    ],
+    "stats": {
+      "n": 2,
+      "median": 13659.91,
+      "p90": 13790.67,
+      "mean": 13659.91,
+      "stddev": 231.15,
+      "min": 13496.46,
+      "max": 13823.36
+    }
+  },
+  {
+    "suite": "build",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      143442.35316700023,
+      131064.84783300012
+    ],
+    "stats": {
+      "n": 2,
+      "median": 137253.6,
+      "p90": 142204.6,
+      "mean": 137253.6,
+      "stddev": 8752.22,
+      "min": 131064.85,
+      "max": 143442.35
+    }
+  },
+  {
+    "suite": "build",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      13951.103542000055,
+      13931.386125000194
+    ],
+    "stats": {
+      "n": 2,
+      "median": 13941.24,
+      "p90": 13949.13,
+      "mean": 13941.24,
+      "stddev": 13.94,
+      "min": 13931.39,
+      "max": 13951.1
+    }
+  },
+  {
+    "suite": "build",
+    "app": "heavy-list",
+    "framework": "nitroui",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      241312.65766699985,
+      221720.15654100012
+    ],
+    "stats": {
+      "n": 2,
+      "median": 231516.41,
+      "p90": 239353.41,
+      "mean": 231516.41,
+      "stddev": 13853.99,
+      "min": 221720.16,
+      "max": 241312.66
+    }
+  },
+  {
+    "suite": "build",
+    "app": "heavy-list",
+    "framework": "nitroui",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      9962.065249999985,
+      10484.120292000473
+    ],
+    "stats": {
+      "n": 2,
+      "median": 10223.09,
+      "p90": 10431.91,
+      "mean": 10223.09,
+      "stddev": 369.15,
+      "min": 9962.07,
+      "max": 10484.12
+    }
+  },
+  {
+    "suite": "build",
+    "app": "heavy-list",
+    "framework": "exact",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      183827.23612499982,
+      180406.50929199997
+    ],
+    "stats": {
+      "n": 2,
+      "median": 182116.87,
+      "p90": 183485.16,
+      "mean": 182116.87,
+      "stddev": 2418.82,
+      "min": 180406.51,
+      "max": 183827.24
+    }
+  },
+  {
+    "suite": "build",
+    "app": "heavy-list",
+    "framework": "exact",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      78019.24770800024,
+      78242.58724999987
+    ],
+    "stats": {
+      "n": 2,
+      "median": 78130.92,
+      "p90": 78220.25,
+      "mean": 78130.92,
+      "stddev": 157.92,
+      "min": 78019.25,
+      "max": 78242.59
+    }
+  },
+  {
+    "suite": "build",
+    "app": "heavy-list",
+    "framework": "expo",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      130123.2686660001,
+      128120.3826670004
+    ],
+    "stats": {
+      "n": 2,
+      "median": 129121.83,
+      "p90": 129922.98,
+      "mean": 129121.83,
+      "stddev": 1416.25,
+      "min": 128120.38,
+      "max": 130123.27
+    }
+  },
+  {
+    "suite": "build",
+    "app": "heavy-list",
+    "framework": "expo",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      16500.706834000535,
+      15793.452417000197
+    ],
+    "stats": {
+      "n": 2,
+      "median": 16147.08,
+      "p90": 16429.98,
+      "mean": 16147.08,
+      "stddev": 500.1,
+      "min": 15793.45,
+      "max": 16500.71
+    }
+  },
+  {
+    "suite": "build",
+    "app": "hello",
+    "framework": "nitroui",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      229660.8861250002,
+      252434.04229099955
+    ],
+    "stats": {
+      "n": 2,
+      "median": 241047.46,
+      "p90": 250156.73,
+      "mean": 241047.46,
+      "stddev": 16103.05,
+      "min": 229660.89,
+      "max": 252434.04
+    }
+  },
+  {
+    "suite": "build",
+    "app": "hello",
+    "framework": "nitroui",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      9332.92370800022,
+      8841.931792000309
+    ],
+    "stats": {
+      "n": 2,
+      "median": 9087.43,
+      "p90": 9283.82,
+      "mean": 9087.43,
+      "stddev": 347.18,
+      "min": 8841.93,
+      "max": 9332.92
+    }
+  },
+  {
+    "suite": "build",
+    "app": "hello",
+    "framework": "exact",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      218203.82037500013,
+      202358.44958299957
+    ],
+    "stats": {
+      "n": 2,
+      "median": 210281.13,
+      "p90": 216619.28,
+      "mean": 210281.13,
+      "stddev": 11204.37,
+      "min": 202358.45,
+      "max": 218203.82
+    }
+  },
+  {
+    "suite": "build",
+    "app": "hello",
+    "framework": "exact",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      14405.324416999705,
+      13673.530915999785
+    ],
+    "stats": {
+      "n": 2,
+      "median": 14039.43,
+      "p90": 14332.15,
+      "mean": 14039.43,
+      "stddev": 517.46,
+      "min": 13673.53,
+      "max": 14405.32
+    }
+  },
+  {
+    "suite": "build",
+    "app": "hello",
+    "framework": "expo",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "cleanBuild",
+    "values": [
+      107717.81062499993,
+      112155.10824999958
+    ],
+    "stats": {
+      "n": 2,
+      "median": 109936.46,
+      "p90": 111711.38,
+      "mean": 109936.46,
+      "stddev": 3137.64,
+      "min": 107717.81,
+      "max": 112155.11
+    }
+  },
+  {
+    "suite": "build",
+    "app": "hello",
+    "framework": "expo",
+    "platform": "ios",
+    "unit": "ms",
+    "method": "wall-clock",
+    "variant": "release",
+    "metric": "incrementalBuild",
+    "values": [
+      12164.582542000338,
+      13067.912957999855
+    ],
+    "stats": {
+      "n": 2,
+      "median": 12616.25,
+      "p90": 12977.58,
+      "mean": 12616.25,
+      "stddev": 638.75,
+      "min": 12164.58,
+      "max": 13067.91
+    }
+  }
+]
