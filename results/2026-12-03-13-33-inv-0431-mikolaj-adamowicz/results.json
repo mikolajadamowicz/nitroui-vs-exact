@@ -1,0 +1,650 @@
+[
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "CPU Time (nitroui)",
+    "unit": "ms",
+    "values": [
+      7238.316,
+      6593.179,
+      6466.349
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 6593.18,
+      "p90": 7109.29,
+      "mean": 6765.95,
+      "stddev": 413.97,
+      "min": 6466.35,
+      "max": 7238.32
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Clock Monotonic Time",
+    "unit": "ms",
+    "values": [
+      56053.996,
+      56126.721000000005,
+      56367.745
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 56126.72,
+      "p90": 56319.54,
+      "mean": 56182.82,
+      "stddev": 164.23,
+      "min": 56054,
+      "max": 56367.75
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "CPU Cycles (nitroui)",
+    "unit": "kC",
+    "values": [
+      24667122.58,
+      22165833.651,
+      23488369.056
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 23488369.06,
+      "p90": 24431371.88,
+      "mean": 23440441.76,
+      "stddev": 1251333.03,
+      "min": 22165833.65,
+      "max": 24667122.58
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Duration (Scroll_Deceleration)",
+    "unit": "ms",
+    "values": [
+      2416.781,
+      2433.481,
+      2433.3680000000004
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 2433.37,
+      "p90": 2433.46,
+      "mean": 2427.88,
+      "stddev": 9.61,
+      "min": 2416.78,
+      "max": 2433.48
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "CPU Instructions Retired (nitroui)",
+    "unit": "kI",
+    "values": [
+      66741918.787,
+      66520536.687,
+      66513641.728
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 66520536.69,
+      "p90": 66697642.37,
+      "mean": 66592032.4,
+      "stddev": 129851.19,
+      "min": 66513641.73,
+      "max": 66741918.79
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Memory Physical (nitroui)",
+    "unit": "kB",
+    "values": [
+      66816.472,
+      66898.368,
+      72092.096
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 66898.37,
+      "p90": 71053.35,
+      "mean": 68602.31,
+      "stddev": 3022.52,
+      "min": 66816.47,
+      "max": 72092.1
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Memory Peak Physical (nitroui)",
+    "unit": "kB",
+    "values": [
+      68061.656,
+      68061.632,
+      73337.28
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 68061.66,
+      "p90": 72282.16,
+      "mean": 69820.19,
+      "stddev": 3045.89,
+      "min": 68061.63,
+      "max": 73337.28
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Absolute Memory Physical (nitroui)",
+    "unit": "kB",
+    "values": [
+      66816.472,
+      66898.368,
+      72092.096
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 66898.37,
+      "p90": 71053.35,
+      "mean": 68602.31,
+      "stddev": 3022.52,
+      "min": 66816.47,
+      "max": 72092.1
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Duration (Scroll_Dragging)",
+    "unit": "ms",
+    "values": [
+      149.008,
+      149.311,
+      149.725
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 149.31,
+      "p90": 149.64,
+      "mean": 149.35,
+      "stddev": 0.36,
+      "min": 149.01,
+      "max": 149.73
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Clock Monotonic Time",
+    "unit": "ms",
+    "values": [
+      56008.048,
+      55381.475,
+      55870.399
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 55870.4,
+      "p90": 55980.52,
+      "mean": 55753.31,
+      "stddev": 329.29,
+      "min": 55381.48,
+      "max": 56008.05
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Duration (Scroll_Deceleration)",
+    "unit": "ms",
+    "values": [
+      2417.0539999999996,
+      2417.122,
+      2433.3399999999997
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 2417.12,
+      "p90": 2430.1,
+      "mean": 2422.51,
+      "stddev": 9.38,
+      "min": 2417.05,
+      "max": 2433.34
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Memory Peak Physical (exact)",
+    "unit": "kB",
+    "values": [
+      79956.464,
+      75090.416,
+      81873.392
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 79956.46,
+      "p90": 81490.01,
+      "mean": 78973.42,
+      "stddev": 3496.71,
+      "min": 75090.42,
+      "max": 81873.39
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "CPU Cycles (exact)",
+    "unit": "kC",
+    "values": [
+      26475666.169,
+      25143074.003,
+      26731198.794
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 26475666.17,
+      "p90": 26680092.27,
+      "mean": 26116646.32,
+      "stddev": 852764.05,
+      "min": 25143074,
+      "max": 26731198.79
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "CPU Time (exact)",
+    "unit": "ms",
+    "values": [
+      7912.035000000001,
+      7520.819,
+      7634.488
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 7634.49,
+      "p90": 7856.53,
+      "mean": 7689.11,
+      "stddev": 201.25,
+      "min": 7520.82,
+      "max": 7912.04
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "CPU Instructions Retired (exact)",
+    "unit": "kI",
+    "values": [
+      68478551.754,
+      68077678.011,
+      68443392.678
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 68443392.68,
+      "p90": 68471519.94,
+      "mean": 68333207.48,
+      "stddev": 221992.17,
+      "min": 68077678.01,
+      "max": 68478551.75
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Absolute Memory Physical (exact)",
+    "unit": "kB",
+    "values": [
+      79940.08,
+      75090.416,
+      80316.912
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 79940.08,
+      "p90": 80241.55,
+      "mean": 78449.14,
+      "stddev": 2914.83,
+      "min": 75090.42,
+      "max": 80316.91
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Memory Physical (exact)",
+    "unit": "kB",
+    "values": [
+      79940.08,
+      75090.416,
+      80316.912
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 79940.08,
+      "p90": 80241.55,
+      "mean": 78449.14,
+      "stddev": 2914.83,
+      "min": 75090.42,
+      "max": 80316.91
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Duration (Scroll_Dragging)",
+    "unit": "ms",
+    "values": [
+      148.528,
+      149.773,
+      132.97500000000002
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 148.53,
+      "p90": 149.52,
+      "mean": 143.76,
+      "stddev": 9.36,
+      "min": 132.98,
+      "max": 149.77
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Clock Monotonic Time",
+    "unit": "ms",
+    "values": [
+      56474.277,
+      56524.519,
+      56698.894
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 56524.52,
+      "p90": 56664.02,
+      "mean": 56565.9,
+      "stddev": 117.89,
+      "min": 56474.28,
+      "max": 56698.89
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "CPU Instructions Retired (expo)",
+    "unit": "kI",
+    "values": [
+      73356827.426,
+      73386408.791,
+      73518273.068
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 73386408.79,
+      "p90": 73491900.21,
+      "mean": 73420503.1,
+      "stddev": 85953.42,
+      "min": 73356827.43,
+      "max": 73518273.07
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Duration (Scroll_Deceleration)",
+    "unit": "ms",
+    "values": [
+      2417.288,
+      2400.317,
+      2434.1710000000003
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 2417.29,
+      "p90": 2430.79,
+      "mean": 2417.26,
+      "stddev": 16.93,
+      "min": 2400.32,
+      "max": 2434.17
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "CPU Time (expo)",
+    "unit": "ms",
+    "values": [
+      8974.581,
+      9217.342,
+      8797.211000000001
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 8974.58,
+      "p90": 9168.79,
+      "mean": 8996.38,
+      "stddev": 210.91,
+      "min": 8797.21,
+      "max": 9217.34
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "CPU Cycles (expo)",
+    "unit": "kC",
+    "values": [
+      27325966.951,
+      27786981.625,
+      28016020.8
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 27786981.63,
+      "p90": 27970212.97,
+      "mean": 27709656.46,
+      "stddev": 351465.45,
+      "min": 27325966.95,
+      "max": 28016020.8
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Memory Peak Physical (expo)",
+    "unit": "kB",
+    "values": [
+      86591.984,
+      95078.872,
+      94767.576
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 94767.58,
+      "p90": 95016.61,
+      "mean": 92146.14,
+      "stddev": 4812.56,
+      "min": 86591.98,
+      "max": 95078.87
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Absolute Memory Physical (expo)",
+    "unit": "kB",
+    "values": [
+      85969.392,
+      94456.28,
+      94161.368
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 94161.37,
+      "p90": 94397.3,
+      "mean": 91529.01,
+      "stddev": 4817.03,
+      "min": 85969.39,
+      "max": 94456.28
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Memory Physical (expo)",
+    "unit": "kB",
+    "values": [
+      85969.392,
+      94456.28,
+      94161.368
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 94161.37,
+      "p90": 94397.3,
+      "mean": 91529.01,
+      "stddev": 4817.03,
+      "min": 85969.39,
+      "max": 94456.28
+    }
+  },
+  {
+    "suite": "scroll",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "scroll",
+    "metric": "Duration (Scroll_Dragging)",
+    "unit": "ms",
+    "values": [
+      149.659,
+      149.237,
+      149.816
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 149.66,
+      "p90": 149.78,
+      "mean": 149.57,
+      "stddev": 0.3,
+      "min": 149.24,
+      "max": 149.82
+    }
+  }
+]

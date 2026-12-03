@@ -1,0 +1,506 @@
+[
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "CPU Time (nitroui)",
+    "unit": "ms",
+    "values": [
+      3785.27,
+      3848.062,
+      3870.192
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 3848.06,
+      "p90": 3865.77,
+      "mean": 3834.51,
+      "stddev": 44.05,
+      "min": 3785.27,
+      "max": 3870.19
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "Clock Monotonic Time",
+    "unit": "ms",
+    "values": [
+      7045.536,
+      6953.539,
+      6959.429
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 6959.43,
+      "p90": 7028.31,
+      "mean": 6986.17,
+      "stddev": 51.5,
+      "min": 6953.54,
+      "max": 7045.54
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "CPU Cycles (nitroui)",
+    "unit": "kC",
+    "values": [
+      15475148.308,
+      15666537.258,
+      16195747.161
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 15666537.26,
+      "p90": 16089905.18,
+      "mean": 15779144.24,
+      "stddev": 373263.88,
+      "min": 15475148.31,
+      "max": 16195747.16
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "Memory Physical (nitroui)",
+    "unit": "kB",
+    "values": [
+      73992.712,
+      73894.432,
+      74009.12
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 73992.71,
+      "p90": 74005.84,
+      "mean": 73965.42,
+      "stddev": 62.02,
+      "min": 73894.43,
+      "max": 74009.12
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "CPU Instructions Retired (nitroui)",
+    "unit": "kI",
+    "values": [
+      54897156.099,
+      54880160.972,
+      54879969.071
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 54880160.97,
+      "p90": 54893757.07,
+      "mean": 54885762.05,
+      "stddev": 9868,
+      "min": 54879969.07,
+      "max": 54897156.1
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "Memory Peak Physical (nitroui)",
+    "unit": "kB",
+    "values": [
+      74320.392,
+      74271.264,
+      74385.952
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 74320.39,
+      "p90": 74372.84,
+      "mean": 74325.87,
+      "stddev": 57.54,
+      "min": 74271.26,
+      "max": 74385.95
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "nitroui",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "Absolute Memory Physical (nitroui)",
+    "unit": "kB",
+    "values": [
+      73992.712,
+      73894.432,
+      74009.12
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 73992.71,
+      "p90": 74005.84,
+      "mean": 73965.42,
+      "stddev": 62.02,
+      "min": 73894.43,
+      "max": 74009.12
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "Clock Monotonic Time",
+    "unit": "ms",
+    "values": [
+      7108.891,
+      7127.76,
+      7206.275
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 7127.76,
+      "p90": 7190.57,
+      "mean": 7147.64,
+      "stddev": 51.65,
+      "min": 7108.89,
+      "max": 7206.28
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "Memory Peak Physical (exact)",
+    "unit": "kB",
+    "values": [
+      82725.432,
+      82610.744,
+      82496.056
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 82610.74,
+      "p90": 82702.49,
+      "mean": 82610.74,
+      "stddev": 114.69,
+      "min": 82496.06,
+      "max": 82725.43
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "Absolute Memory Physical (exact)",
+    "unit": "kB",
+    "values": [
+      78907.96,
+      78776.888,
+      78694.968
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 78776.89,
+      "p90": 78881.75,
+      "mean": 78793.27,
+      "stddev": 107.44,
+      "min": 78694.97,
+      "max": 78907.96
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "CPU Time (exact)",
+    "unit": "ms",
+    "values": [
+      4073.765,
+      4333.441,
+      4175.419
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 4175.42,
+      "p90": 4301.84,
+      "mean": 4194.21,
+      "stddev": 130.85,
+      "min": 4073.77,
+      "max": 4333.44
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "CPU Instructions Retired (exact)",
+    "unit": "kI",
+    "values": [
+      58154853.032,
+      58311821.062,
+      58257560.256
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 58257560.26,
+      "p90": 58300968.9,
+      "mean": 58241411.45,
+      "stddev": 79720.31,
+      "min": 58154853.03,
+      "max": 58311821.06
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "Memory Physical (exact)",
+    "unit": "kB",
+    "values": [
+      78907.96,
+      78776.888,
+      78694.968
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 78776.89,
+      "p90": 78881.75,
+      "mean": 78793.27,
+      "stddev": 107.44,
+      "min": 78694.97,
+      "max": 78907.96
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "exact",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "CPU Cycles (exact)",
+    "unit": "kC",
+    "values": [
+      16738790.101,
+      17648572.902,
+      16809809.067
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 16809809.07,
+      "p90": 17480820.13,
+      "mean": 17065724.02,
+      "stddev": 506009.42,
+      "min": 16738790.1,
+      "max": 17648572.9
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "Clock Monotonic Time",
+    "unit": "ms",
+    "values": [
+      5358.548,
+      5342.884,
+      5342.206
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 5342.88,
+      "p90": 5355.42,
+      "mean": 5347.88,
+      "stddev": 9.25,
+      "min": 5342.21,
+      "max": 5358.55
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "CPU Instructions Retired (expo)",
+    "unit": "kI",
+    "values": [
+      57393337.303,
+      57369192.152,
+      57254296.332
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 57369192.15,
+      "p90": 57388508.27,
+      "mean": 57338941.93,
+      "stddev": 74292.7,
+      "min": 57254296.33,
+      "max": 57393337.3
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "CPU Time (expo)",
+    "unit": "ms",
+    "values": [
+      3977.544,
+      3861.018,
+      3823.605
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 3861.02,
+      "p90": 3954.24,
+      "mean": 3887.39,
+      "stddev": 80.29,
+      "min": 3823.61,
+      "max": 3977.54
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "CPU Cycles (expo)",
+    "unit": "kC",
+    "values": [
+      16869779.843,
+      15833551.324,
+      15700416.461
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 15833551.32,
+      "p90": 16662534.14,
+      "mean": 16134582.54,
+      "stddev": 640169.92,
+      "min": 15700416.46,
+      "max": 16869779.84
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "Memory Peak Physical (expo)",
+    "unit": "kB",
+    "values": [
+      87165.472,
+      86952.504,
+      86723.104
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 86952.5,
+      "p90": 87122.88,
+      "mean": 86947.03,
+      "stddev": 221.23,
+      "min": 86723.1,
+      "max": 87165.47
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "Absolute Memory Physical (expo)",
+    "unit": "kB",
+    "values": [
+      84740.64,
+      84658.744,
+      84544.032
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 84658.74,
+      "p90": 84724.26,
+      "mean": 84647.81,
+      "stddev": 98.76,
+      "min": 84544.03,
+      "max": 84740.64
+    }
+  },
+  {
+    "suite": "input",
+    "app": "feed",
+    "framework": "expo",
+    "platform": "ios",
+    "variant": "input",
+    "metric": "Memory Physical (expo)",
+    "unit": "kB",
+    "values": [
+      84740.64,
+      84658.744,
+      84544.032
+    ],
+    "method": "xctest",
+    "stats": {
+      "n": 3,
+      "median": 84658.74,
+      "p90": 84724.26,
+      "mean": 84647.81,
+      "stddev": 98.76,
+      "min": 84544.03,
+      "max": 84740.64
+    }
+  }
+]

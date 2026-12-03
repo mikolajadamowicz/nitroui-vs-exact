@@ -5,12 +5,11 @@
 ```
 Host: MacBook Pro (Mac17,9), Apple M5 Pro, 5P+10E cores, 48 GB RAM, macOS 26.7.3 (25G342), power: AC, low power: off, thermal: nominal
 iOS Simulator: iPhone 18 Pro "bench-iphone", iOS 27.2 (24B8117), Xcode 27.2 (27B52)
-Android Emulator: bench-pixel-api36 (pixel_8), Android 16 / API 36 arm64-v8a, image system-images/android-36/google_apis/arm64-v8a rev 7 [google_apis], emulator Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A), 4096 MB RAM, 4 cores, GPU host, 1080x2400 @420dpi, cold boot
 Frameworks: NitroUI 0.2.1, Exact db40227e4727 (2026-12-02), Expo 58.1.0 / RN 0.88.1
-Repo: f40f5c8b0b8a (dirty)   Environment fingerprint: b60294c3a23e
+Repo: c37e338e5989 (dirty)   Environment fingerprint: b60294c3a23e
 ```
 
-Runs: `2026-12-03-12-20-inv-0431-mikolaj-adamowicz`, `2026-12-03-12-50-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-08-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-19-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-21-inv-0431-mikolaj-adamowicz`
+Runs: `2026-12-03-12-20-inv-0431-mikolaj-adamowicz`, `2026-12-03-12-50-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-08-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-19-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-21-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-33-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-46-inv-0431-mikolaj-adamowicz`, `2026-12-03-13-56-inv-0431-mikolaj-adamowicz`, `2026-12-03-14-00-inv-0431-mikolaj-adamowicz`
 
 > Simulator/emulator numbers: compare frameworks with each other, not with real-device figures.
 
@@ -40,6 +39,11 @@ Runs: `2026-12-03-12-20-inv-0431-mikolaj-adamowicz`, `2026-12-03-12-50-inv-0431-
 | Launch → first frame (TTID) | 1541.5 ms <sub>p90 1580.1 ms</sub> | 1549.9 ms <sub>p90 1566.2 ms</sub> | **1509.3 ms <sub>p90 1526.7 ms</sub>** | xctest |
 | Launch → fully drawn (TTFD) | **1809.5 ms <sub>p90 2099.6 ms</sub>** | 1905.3 ms <sub>p90 2038.2 ms</sub> | 2561.3 ms <sub>p90 2754.8 ms</sub> | xctest+marker |
 | Resume from background | 321.7 ms <sub>p90 333.9 ms</sub> | 317.5 ms <sub>p90 325.4 ms</sub> | **297.8 ms <sub>p90 319.7 ms</sub>** | xctest |
+| Stress: create 1,000 rows | 157.5 ms <sub>p90 168.4 ms</sub> | 147.4 ms <sub>p90 160.2 ms</sub> | **138.6 ms <sub>p90 147.2 ms</sub>** | xcuitest+marker |
+| Stress: create 10,000 rows | 165 ms <sub>p90 171.5 ms</sub> | 161.2 ms <sub>p90 163.5 ms</sub> | **137.3 ms <sub>p90 146.2 ms</sub>** | xcuitest+marker |
+| Stress: update every 10th | 153.7 ms <sub>p90 170.4 ms</sub> | **142.5 ms <sub>p90 146.5 ms</sub>** | 151.9 ms <sub>p90 156.5 ms</sub> | xcuitest+marker |
+| Stress: swap rows | 159.6 ms <sub>p90 169.5 ms</sub> | **141.9 ms <sub>p90 144.3 ms</sub>** | 148.6 ms <sub>p90 154.8 ms</sub> | xcuitest+marker |
+| Stress: clear | 268.7 ms <sub>p90 377.4 ms</sub> | **200.8 ms <sub>p90 368.9 ms</sub>** | 254.3 ms <sub>p90 369.6 ms</sub> | xcuitest+marker |
 
 | hello · ios | NitroUI | Exact | Expo (RN) | method |
 |---|---:|---:|---:|---|
