@@ -1,0 +1,33 @@
+{
+  "$schema": "../../bench/schema/bench.app.schema.json",
+  "name": "heavy-list",
+  "description": "Chat feed of 10,000 rich messages (avatars, styled text runs, 1-4 photos, link cards, quotes, reaction chips), ported from Exact's bench/heavy-list. Data from apps/heavy-list/prepare.sh. See SPEC.md.",
+  "frameworks": {
+    "nitroui": {
+      "path": "nitroui",
+      "ios": { "bundleId": "com.bench.heavylist.nitroui" },
+      "android": { "package": "com.bench.heavylist.nitroui", "activity": "com.example.heavylistnitro.MainActivity" }
+    },
+    "exact": {
+      "path": "exact",
+      "ios": { "bundleId": "com.bench.heavylist.exact" },
+      "android": {
+        "package": "com.bench.heavylist.exact",
+        "activity": "dev.exact.app.MainActivity",
+        "uiUnsupported": "Exact's Android host does not put testId in the accessibility tree, so UiAutomator cannot find or fling views by id"
+      }
+    },
+    "expo": {
+      "path": "expo",
+      "ios": { "bundleId": "com.bench.heavylist.expo" },
+      "android": { "package": "com.bench.heavylist.expo", "activity": "com.bench.heavylist.expo.MainActivity" }
+    }
+  },
+  "markers": ["FullyDrawn"],
+  "fullyDrawnMarker": "FullyDrawn",
+  "scenarios": ["startup", "scroll", "memory", "size", "build"],
+  "scenarioSteps": {
+    "startup": [{ "waitMarker": "FullyDrawn" }],
+    "scroll": [{ "waitFor": "messages" }, { "fling": "messages", "direction": "down", "times": 10 }, { "fling": "messages", "direction": "up", "times": 10 }]
+  }
+}
