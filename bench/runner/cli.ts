@@ -1,5 +1,7 @@
 #!/usr/bin/env bun
 // bench/runner CLI. Run from the repo root: `bun bench <command> [options]` (see `bun bench help`).
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { releaseArtifact } from './artifacts'
 import { setupAndroid, setupIOS } from './devices'
@@ -9,6 +11,7 @@ import { label, loadManifests, targets, validate, type Platform } from './manife
 import { newApp } from './newapp'
 import { androidSerial } from './platforms/android'
 import { simulatorUdid } from './platforms/ios'
+import { runLive } from './exec'
 import { RunContext } from './results'
 import { buildTime } from './suites/buildtime'
 import { scenario } from './suites/scenario'
@@ -136,9 +139,15 @@ try {
     case 'setup-devices':
       for (const p of platforms) p === 'android' ? setupAndroid({ start: values.start! }) : setupIOS()
       break
-    case 'install':
+    case 'install': {
+      // An app whose data is generated (apps/heavy-list/prepare.sh) prepares it before its implementations install.
+      for (const app of new Set(selected().map((t) => t.app))) {
+        const prepare = join(app.dir, 'prepare.sh')
+        if (existsSync(prepare)) { console.log(`\n▶ ${app.name}: prepare.sh`); runLive([prepare], { cwd: app.dir }) }
+      }
       for (const t of selected()) { console.log(`\n▶ ${label(t)}`); adapters[t.framework].install(t) }
       break
+    }
     case 'build':
       for (const p of platforms) for (const t of selected()) console.log(`✓ ${label(t)} ${p}: ${releaseArtifact(t, p, { rebuild: values.rebuild })}`)
       break
