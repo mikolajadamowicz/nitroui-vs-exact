@@ -17,8 +17,8 @@ final class StartupTests: XCTestCase {
   func testLaunch() {
     let app = XCUIApplication(bundleIdentifier: Config.bundleId)
     measure(metrics: [XCTApplicationLaunchMetric()], options: options) {
-      app.launch()
-      StepRunner(app: app, test: "launch").run(Config.readySteps)
+      let launched = StepRunner.launch(app)
+      StepRunner(app: app, test: "launch", since: launched).run(Config.readySteps)
     }
   }
 
@@ -49,8 +49,8 @@ final class StartupTests: XCTestCase {
     o.invocationOptions = [.manuallyStart, .manuallyStop]
     measure(metrics: [XCTMemoryMetric(application: app), XCTCPUMetric(application: app)], options: o) {
       app.terminate()
-      app.launch()
-      StepRunner(app: app, test: "idle").run(Config.readySteps)
+      let launched = StepRunner.launch(app)
+      StepRunner(app: app, test: "idle", since: launched).run(Config.readySteps)
       startMeasuring()
       Thread.sleep(forTimeInterval: 2)
       stopMeasuring()
@@ -59,15 +59,16 @@ final class StartupTests: XCTestCase {
 
   func testResume() {
     let app = XCUIApplication(bundleIdentifier: Config.bundleId)
-    app.launch()
-    StepRunner(app: app, test: "resume").run(Config.readySteps)
+    // A resume keeps the process, so it sends no new FullyDrawn: every step waits on this launch's.
+    let launched = StepRunner.launch(app)
+    StepRunner(app: app, test: "resume", since: launched).run(Config.readySteps)
     let o = options
     o.invocationOptions = [.manuallyStart]
     measure(metrics: [XCTClockMetric()], options: o) {
       XCUIDevice.shared.press(.home)
       startMeasuring()
       app.activate()
-      StepRunner(app: app, test: "resume").run(Config.readySteps)
+      StepRunner(app: app, test: "resume", since: launched).run(Config.readySteps)
     }
   }
 }

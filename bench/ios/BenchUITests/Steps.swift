@@ -5,6 +5,17 @@ import XCTest
 struct StepRunner {
   let app: XCUIApplication
   let test: String
+  /// Uptime of the launch these steps belong to; a `waitMarker` step only accepts a marker sent after it.
+  var since: Double = 0
+
+  /// Launches [app] with the ready steps' markers already observed (an app can post one before its first step runs)
+  /// and returns the launch uptime to pass as `since`.
+  static func launch(_ app: XCUIApplication) -> Double {
+    for step in Config.readySteps { if let m = step["waitMarker"] as? String { MarkerWatcher.shared.observe(m) } }
+    let before = uptimeMs()
+    app.launch()
+    return before
+  }
 
   func run(_ steps: [[String: Any]]) {
     for step in steps { run(step) }
@@ -43,7 +54,7 @@ struct StepRunner {
     } else if let id = step["waitFor"] as? String {
       _ = find(id)
     } else if let marker = step["waitMarker"] as? String {
-      if MarkerWatcher.shared.await(marker, since: 0) == nil { XCTFail("marker \(marker) not seen") }
+      if MarkerWatcher.shared.await(marker, since: since) == nil { XCTFail("marker \(marker) not seen") }
     } else if step["back"] as? Bool == true {
       let back = app.navigationBars.buttons.element(boundBy: 0)
       if back.exists { back.tap() } else {

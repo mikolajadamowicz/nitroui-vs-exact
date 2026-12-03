@@ -19,8 +19,8 @@ final class ScenarioTests: XCTestCase {
     ]
     measure(metrics: metrics, options: options) {
       app.terminate()
-      app.launch()
-      StepRunner(app: app, test: Config.scenario).run(Config.readySteps)
+      let launched = StepRunner.launch(app)
+      StepRunner(app: app, test: Config.scenario, since: launched).run(Config.readySteps)
       startMeasuring()
       StepRunner(app: app, test: Config.scenario).run(Config.steps)
     }
