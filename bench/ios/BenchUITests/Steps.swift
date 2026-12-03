@@ -8,10 +8,10 @@ struct StepRunner {
   /// Uptime of the launch these steps belong to; a `waitMarker` step only accepts a marker sent after it.
   var since: Double = 0
 
-  /// Launches [app] with the ready steps' markers already observed (an app can post one before its first step runs)
-  /// and returns the launch uptime to pass as `since`.
+  /// Launches [app] with every marker its steps wait for already observed (an app can post one before the step that
+  /// waits for it runs, e.g. DetailShown after the tap step) and returns the launch uptime to pass as `since`.
   static func launch(_ app: XCUIApplication) -> Double {
-    for step in Config.readySteps { if let m = step["waitMarker"] as? String { MarkerWatcher.shared.observe(m) } }
+    for step in Config.readySteps + Config.steps { if let m = step["waitMarker"] as? String { MarkerWatcher.shared.observe(m) } }
     let before = uptimeMs()
     app.launch()
     return before
