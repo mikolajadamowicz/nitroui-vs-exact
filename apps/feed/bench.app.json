@@ -11,7 +11,11 @@
     "exact": {
       "path": "exact",
       "ios": { "bundleId": "com.bench.feed.exact" },
-      "android": { "package": "com.bench.feed.exact", "activity": "dev.exact.app.MainActivity" }
+      "android": {
+        "package": "com.bench.feed.exact",
+        "activity": "dev.exact.app.MainActivity",
+        "uiUnsupported": "Exact's Android host does not put testId in the accessibility tree, so UiAutomator cannot find or tap views by id"
+      }
     },
     "expo": {
       "path": "expo",
@@ -23,7 +27,7 @@
   "fullyDrawnMarker": "FullyDrawn",
   "scenarios": ["startup", "scroll", "stress", "navigation", "input", "memory", "size", "build"],
   "scenarioSteps": {
-    "startup": [{ "waitFor": "row-0" }],
+    "startup": [{ "waitMarker": "FullyDrawn" }],
     "scroll": [{ "waitFor": "feed-list" }, { "fling": "feed-list", "direction": "down", "times": 10 }, { "fling": "feed-list", "direction": "up", "times": 10 }],
     "navigation": [{ "tap": "row-3" }, { "waitMarker": "DetailShown" }, { "back": true }, { "waitFor": "feed-list" }],
     "input": [{ "tap": "tab-form" }, { "type": "form-name", "text": "The quick brown fox jumps over the lazy dog" }, { "waitFor": "form-preview" }],

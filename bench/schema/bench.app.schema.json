@@ -55,7 +55,8 @@
           "additionalProperties": false,
           "properties": {
             "package": { "type": "string" },
-            "activity": { "type": "string", "description": "Fully qualified launcher activity class." }
+            "activity": { "type": "string", "description": "Fully qualified launcher activity class." },
+            "uiUnsupported": { "type": "string", "description": "Why UI scenarios cannot drive this app on Android; set to skip them." }
           }
         },
         "notes": { "type": "string", "description": "Deviations from the spec, if any (must be documented)." }

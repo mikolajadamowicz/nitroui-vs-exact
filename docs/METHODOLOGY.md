@@ -49,7 +49,7 @@ between frameworks on the same machine, not for absolute numbers:
 
 | Metric | Android | iOS |
 |---|---|---|
-| TTID (first frame) | Macrobenchmark `StartupTimingMetric.timeToInitialDisplayMs` (COLD/WARM/HOT); or `am start -W` `TotalTime` (`--method shell`) | `XCTApplicationLaunchMetric` (`testLaunch`) |
+| TTID (first frame) | Macrobenchmark `StartupTimingMetric.timeToInitialDisplayMs` (COLD/HOT; no WARM, see below); or `am start -W` `TotalTime` (`--method shell`) | `XCTApplicationLaunchMetric` (`testLaunch`) |
 | TTFD (fully drawn) | `timeToFullDisplayMs` from `Activity.reportFullyDrawn()`, which the marker module calls on the first `FullyDrawn` | `testFullyDrawn`: the test's uptime before `app.launch()` → `FullyDrawn` Darwin notification |
 | Launch responsive | — | `XCTApplicationLaunchMetric(waitUntilResponsive: true)` |
 | Hot / resume | `StartupMode.HOT` | `testResume`: home → `activate()` → ready |
@@ -57,7 +57,18 @@ between frameworks on the same machine, not for absolute numbers:
 
 `hello` has no marker (NitroUI 0.2.1 has no test-id prop, and hello stays the stock template), so only TTID applies to it.
 
+A feed startup iteration ends when the app sends its `FullyDrawn` marker (the manifest's `startup` step), not when a
+row view appears, so the same rule works for every framework on both platforms.
+
+There is no Android warm start. Warm start destroys the Activity and creates a new one in the same process, and
+NitroUI 0.2.1 throws `NitroUI currently supports one Activity per process` from `AndroidHost.attach`. No framework runs
+it, so every column covers the same modes.
+
 ### UI scenarios (`scroll`, `stress`, `navigation`, `input`)
+
+Exact is not measured in these on Android. Its Android host draws to a canvas and does not put `testId` in the
+accessibility tree, so UiAutomator cannot find or tap its views (`android.uiUnsupported` in `apps/feed/bench.app.json`).
+iOS maps `testId` to the accessibility identifier, so Exact runs them there.
 
 Each iteration starts a fresh process, waits for the ready steps, then runs the manifest's steps:
 

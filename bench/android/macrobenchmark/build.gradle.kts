@@ -6,7 +6,7 @@ android {
   defaultConfig {
     minSdk = 31
     targetSdk = 36
-    testInstrumentationRunner = "androidx.benchmark.junit4.AndroidBenchmarkRunner"
+    testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     // Simulator/emulator runs are the documented setup (docs/METHODOLOGY.md); results are relative.
     testInstrumentationRunnerArguments["androidx.benchmark.suppressErrors"] = "EMULATOR,LOW-BATTERY"
   }

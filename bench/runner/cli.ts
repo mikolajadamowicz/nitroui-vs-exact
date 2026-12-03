@@ -24,7 +24,7 @@ Commands
   setup-devices            create/boot the standard emulator (bench-pixel-api36) and simulator (bench-iphone)
   install                  install dependencies of every implementation
   build                    release-build every selected target (cached in build-artifacts/)
-  startup                  cold/warm/hot startup (TTID, TTFD), idle memory
+  startup                  cold/hot startup (TTID, TTFD), idle memory
   scroll | stress | navigation | input
                            a UI scenario from the manifests: frame timing, peak memory, tap→marker latency
   size                     APK / IPA size with breakdown (iOS uses an unsigned device build)

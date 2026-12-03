@@ -28,7 +28,6 @@ const HEADLINE: [string, string, string | undefined, string][] = [
   ['startup', 'ttfd', 'cold', 'Cold start → fully drawn (TTFD)'],
   ['startup', 'ttid', 'launch', 'Launch → first frame (TTID)'],
   ['startup', 'ttfd', 'launch', 'Launch → fully drawn (TTFD)'],
-  ['startup', 'ttid', 'warm', 'Warm start (TTID)'],
   ['startup', 'ttid', 'hot', 'Hot start (TTID)'],
   ['startup', 'resume', 'hot', 'Resume from background'],
   ['startup', 'memoryRssAnonLastKb', 'cold', 'Memory after start (RSS anon)'],

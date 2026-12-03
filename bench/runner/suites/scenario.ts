@@ -14,6 +14,10 @@ export function scenario(ctx: RunContext, platform: Platform, all: Target[], nam
   const rows: Omit<Row, 'stats'>[] = []
   for (const t of targets) {
     console.log(`\n▶ ${name}: ${label(t)} ${platform}`)
+    if (platform === 'android' && t.impl.android.uiUnsupported) {
+      console.log(`  skipped: ${t.impl.android.uiUnsupported}`)
+      continue
+    }
     const artifact = releaseArtifact(t, platform, { rebuild: o.rebuild })
     const base = { suite: name, app: t.app.name, framework: t.framework, platform, variant: name }
     if (platform === 'android') {

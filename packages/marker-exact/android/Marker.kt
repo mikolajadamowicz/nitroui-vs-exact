@@ -29,8 +29,12 @@ class BenchMarkerModule(context: ExtensionContext) : ExactExtension(context) {
             if (name == "FullyDrawn" && reportedFullyDrawn.compareAndSet(false, true)) {
                 val activity = context.activity
                 // reportFullyDrawn() is thread-safe; called here directly so its timestamp is this one.
-                if (activity != null) activity.reportFullyDrawn()
-                else Log.w(TAG, "FullyDrawn: no activity in front, reportFullyDrawn() not called")
+                if (activity != null) {
+                    activity.reportFullyDrawn()
+                    // Macrobenchmark ends TTFD at the first UI-thread frame after reportFullyDrawn(). The canvas host
+                    // can be idle by now, so ask for one frame; otherwise there is none and the cold run fails.
+                    activity.window.decorView.postInvalidate()
+                } else Log.w(TAG, "FullyDrawn: no activity in front, reportFullyDrawn() not called")
             }
         } finally {
             Trace.endSection()

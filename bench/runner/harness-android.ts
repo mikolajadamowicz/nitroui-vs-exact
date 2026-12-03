@@ -14,9 +14,10 @@ export function runMacrobenchmark(t: Target, opts: {
   serial: string; testClass: 'StartupBenchmark' | 'ScenarioBenchmark'; iterations: number; scenario?: string; rawDir: string; compilation?: string
 }): MacroResult[] {
   const out = join(HARNESS_DIR, 'macrobenchmark/build/outputs/connected_android_test_additional_output')
-  rmSync(out, { recursive: true, force: true })
-  const arg = (k: string, v: string) => `-Pandroid.testInstrumentationRunnerArguments.${k}=${v}`
-  runLive(['./gradlew', ':macrobenchmark:connectedBenchmarkAndroidTest', '--console=plain',
+  // An empty value (hello has no marker or ready steps) breaks `am instrument`'s argument parsing ("Invalid userId"),
+  // so leave it out; Args.kt treats a missing argument as empty.
+  const arg = (k: string, v: string) => (v ? [`-Pandroid.testInstrumentationRunnerArguments.${k}=${v}`] : [])
+  const cmd = ['./gradlew', ':macrobenchmark:connectedBenchmarkAndroidTest', '--console=plain',
     arg('class', `com.bench.macro.${opts.testClass}`),
     arg('targetPackage', t.impl.android.package),
     arg('iterations', String(opts.iterations)),
@@ -24,7 +25,15 @@ export function runMacrobenchmark(t: Target, opts: {
     arg('fullyDrawnMarker', t.app.fullyDrawnMarker ?? ''),
     arg('compilation', opts.compilation ?? 'partial'),
     ...(opts.scenario ? [arg('scenario', opts.scenario), arg('steps', encodeSteps(t.app.scenarioSteps?.[opts.scenario]))] : []),
-  ], { cwd: HARNESS_DIR, env: { ANDROID_SERIAL: opts.serial } })
+  ].flat()
+  // On the emulator Macrobenchmark now and then finds no launch in a trace ("Unable to read any metrics") and fails
+  // the whole class. A failed attempt yields no numbers, so one retry does not bias what is kept.
+  for (let attempt = 1; ; attempt++) {
+    rmSync(out, { recursive: true, force: true })
+    const { code } = runLive(cmd, { cwd: HARNESS_DIR, env: { ANDROID_SERIAL: opts.serial }, allowFail: attempt < 2 })
+    if (code === 0) break
+    console.log(`! ${opts.testClass} failed for ${t.impl.android.package}; retrying once`)
+  }
 
   const files = existsSync(out) ? walk(out) : []
   mkdirSync(opts.rawDir, { recursive: true })

@@ -1,4 +1,4 @@
-import { rmSync } from 'node:fs'
+import { existsSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { runLive } from '../exec'
 import type { FrameworkAdapter } from './types'
@@ -22,6 +22,8 @@ function artifactFrom(output: string, re: RegExp): string | undefined {
 
 export const exact: FrameworkAdapter = {
   install(t) {
+    // Apps with local packages (feed uses @bench/marker-exact) need them linked before Exact resolves imports.
+    if (existsSync(join(t.dir, 'package.json'))) runLive(['bun', 'install'], { cwd: t.dir })
     runLive(['bun', 'exact.mjs', 'update'], { cwd: t.dir, allowFail: true })
   },
   entryFile: (t) => join(t.dir, 'app.contract'),

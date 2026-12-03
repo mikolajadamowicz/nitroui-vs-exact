@@ -6,6 +6,7 @@
 import Darwin
 import ExactPackage
 import Foundation
+import notify
 import os.log
 import os.signpost
 

@@ -11,7 +11,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Cold / warm / hot startup of the app in `-e targetPackage`.
+ * Cold / hot startup of the app in `-e targetPackage`. No warm start: it recreates the Activity in a live
+ * process, which NitroUI 0.2.1 does not support ("one Activity per process"), so no framework runs it.
  * timeToInitialDisplayMs = first frame (TTID); timeToFullDisplayMs = Activity.reportFullyDrawn(),
  * which the marker module calls on the first `FullyDrawn` marker (TTFD).
  * The `readySteps` (e.g. wait for row-0) run inside the measured block so an iteration only ends
@@ -23,7 +24,6 @@ class StartupBenchmark {
   @get:Rule val rule = MacrobenchmarkRule()
 
   @Test fun startupCold() = startup(StartupMode.COLD, withMemory = true)
-  @Test fun startupWarm() = startup(StartupMode.WARM)
   @Test fun startupHot() = startup(StartupMode.HOT)
 
   private fun startup(mode: StartupMode, withMemory: Boolean = false) {
@@ -34,10 +34,17 @@ class StartupBenchmark {
       compilationMode = Args.compilationMode,
       iterations = Args.iterations,
       startupMode = mode,
-      setupBlock = { pressHome() },
+      setupBlock = {
+        pressHome()
+        // A cold launch must wait for its own FullyDrawn, not the last one's. A hot start sends none (same process).
+        if (mode == StartupMode.COLD) Markers.clear(device)
+      },
     ) {
       startActivityAndWait()
       StepRunner(this, log).run(Args.readySteps)
+      // TTFD ends at the first frame after reportFullyDrawn(), read from the trace. The marker reaches logcat about
+      // when that frame is due, so keep the trace open a few frames longer; the measured values do not include this.
+      Thread.sleep(100)
     }
     log.write()
   }

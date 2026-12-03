@@ -22,7 +22,9 @@ class MarkerExpoModule : Module() {
       try {
         Log.i(TAG, "BENCH_MARK $name $sinceStart $uptime")
         if (name == "FullyDrawn" && reportedFullyDrawn.compareAndSet(false, true)) {
-          appContext.currentActivity?.reportFullyDrawn()
+          // On the UI thread: Macrobenchmark only finds a reportFullyDrawn() slice on the main thread (TTFD is
+          // missing otherwise). `mark` runs on the JS thread; the post adds one main-thread hop to TTFD.
+          appContext.currentActivity?.let { a -> a.runOnUiThread { a.reportFullyDrawn() } }
         }
       } finally {
         Trace.endSection()

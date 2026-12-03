@@ -12,7 +12,7 @@ export type Step = {
   tap?: string; fling?: string; direction?: 'up' | 'down'; times?: number; type?: string; text?: string
   waitFor?: string; waitMarker?: string; back?: boolean; pauseMs?: number
 }
-export type Implementation = { path: string; ios: { bundleId: string }; android: { package: string; activity: string }; notes?: string }
+export type Implementation = { path: string; ios: { bundleId: string }; android: { package: string; activity: string; uiUnsupported?: string }; notes?: string }
 export type AppManifest = {
   name: string
   description: string
