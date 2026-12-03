@@ -1,0 +1,20 @@
+# The heavy list's data (Exact's vendor/exact/bench/heavy-list/exact-heavylist/data, adapted): the DataSource that
+# answers app.contract's sources. It is a member of the workspace exact2 generates from app.json
+# (docs/reference.md, "Rust data sources"), which also holds the host crates that link it.
+[package]
+name = "exact-heavylist-data"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+workspace = "../.exact/shells"
+
+[lib]
+name = "exact_heavylist_data"
+crate-type = ["rlib"]
+
+[dependencies]
+exact-plan.workspace = true
+exact-runner.workspace = true
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }

@@ -1,0 +1,7 @@
+{
+  "name": "heavylist-exact",
+  "private": true,
+  "dependencies": {
+    "@bench/marker-exact": "file:../../../packages/marker-exact"
+  }
+}

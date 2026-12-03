@@ -1,0 +1,41 @@
+{
+  "$schema": ".exact/checkout/scripts/app.schema.json",
+  "name": "Heavy list Exact",
+  "short_name": "Heavy list",
+  "id": "com.bench.heavylist.exact",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "app": {
+    "id": "com.bench.heavylist.exact",
+    "name": "Heavy list Exact"
+  },
+  "rust": {
+    "data": {
+      "crate": "exact-heavylist-data",
+      "type": "exact_heavylist_data::Heavy"
+    }
+  },
+  "host": {
+    "ios": {
+      "minimumOS": "17.0",
+      "deviceFamily": ["iphone", "ipad"]
+    },
+    "android": {}
+  },
+  "deploy": {
+    "store": {
+      "ios": "0"
+    }
+  },
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
