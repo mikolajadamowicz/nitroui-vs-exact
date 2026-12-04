@@ -63,8 +63,8 @@ Runs: `2026-12-03-12-20-inv-0431-mikolaj-adamowicz`, `2026-12-03-12-50-inv-0431-
 
 | feed · android | NitroUI | Exact | Expo (RN) | method |
 |---|---:|---:|---:|---|
-| Cold start → first frame (TTID) | 256.5 ms <sub>p90 311.2 ms</sub> | 154.8 ms <sub>p90 220.5 ms</sub> | **145.4 ms <sub>p90 150.7 ms</sub>** | macrobenchmark(full) |
 | Cold start → fully drawn (TTFD) | **256.5 ms <sub>p90 311.2 ms</sub>** | 282.7 ms <sub>p90 331 ms</sub> | 311.1 ms <sub>p90 341.2 ms</sub> | macrobenchmark(full) |
+| Cold start → first frame (TTID) | 256.5 ms <sub>p90 311.2 ms</sub> | 154.8 ms <sub>p90 220.5 ms</sub> | **145.4 ms <sub>p90 150.7 ms</sub>** | macrobenchmark(full) |
 | Hot start (TTID) | 34.4 ms <sub>p90 45.6 ms</sub> | **29.2 ms <sub>p90 30 ms</sub>** | 35.5 ms <sub>p90 39.5 ms</sub> | macrobenchmark(full) |
 | Memory after start (RSS anon) | **76.3 MB <sub>p90 76.5 MB</sub>** | 86.0 MB <sub>p90 86.1 MB</sub> | 90.2 MB <sub>p90 90.2 MB</sub> | macrobenchmark(full) |
 | Scroll: frame CPU time | 2.9 ms <sub>p90 3.9 ms</sub> | — | **2.8 ms <sub>p90 3.7 ms</sub>** | macrobenchmark(full) |
@@ -84,8 +84,8 @@ Runs: `2026-12-03-12-20-inv-0431-mikolaj-adamowicz`, `2026-12-03-12-50-inv-0431-
 
 | feed · ios | NitroUI | Exact | Expo (RN) | method |
 |---|---:|---:|---:|---|
-| Launch → first frame (TTID) | 1604.7 ms <sub>p90 1748 ms</sub> | **1595.9 ms <sub>p90 1633.4 ms</sub>** | 1596.4 ms <sub>p90 1817.1 ms</sub> | xctest |
 | Launch → fully drawn (TTFD) | **1818.3 ms <sub>p90 1965.5 ms</sub>** | 1944.2 ms <sub>p90 2166.4 ms</sub> | 2707.7 ms <sub>p90 2871.1 ms</sub> | xctest+marker |
+| Launch → first frame (TTID) | 1604.7 ms <sub>p90 1748 ms</sub> | **1595.9 ms <sub>p90 1633.4 ms</sub>** | 1596.4 ms <sub>p90 1817.1 ms</sub> | xctest |
 | Resume from background | 324.5 ms <sub>p90 335.3 ms</sub> | 317.2 ms <sub>p90 328.7 ms</sub> | **303.4 ms <sub>p90 310.4 ms</sub>** | xctest |
 | Stress: create 1,000 rows | 157.5 ms <sub>p90 168.4 ms</sub> | 147.4 ms <sub>p90 160.2 ms</sub> | **138.6 ms <sub>p90 147.2 ms</sub>** | xcuitest+marker |
 | Stress: create 10,000 rows | 165 ms <sub>p90 171.5 ms</sub> | 161.2 ms <sub>p90 163.5 ms</sub> | **137.3 ms <sub>p90 146.2 ms</sub>** | xcuitest+marker |
@@ -95,8 +95,8 @@ Runs: `2026-12-03-12-20-inv-0431-mikolaj-adamowicz`, `2026-12-03-12-50-inv-0431-
 
 | heavy-list · ios | NitroUI | Exact | Expo (RN) | method |
 |---|---:|---:|---:|---|
-| Launch → first frame (TTID) | **1558.6 ms <sub>p90 1598.7 ms</sub>** | 1676.1 ms <sub>p90 1700.4 ms</sub> | 1663.1 ms <sub>p90 1968.3 ms</sub> | xctest |
 | Launch → fully drawn (TTFD) | **2001.1 ms <sub>p90 2654.7 ms</sub>** | 2236.4 ms <sub>p90 3294 ms</sub> | 2627.2 ms <sub>p90 3031.7 ms</sub> | xctest+marker |
+| Launch → first frame (TTID) | **1558.6 ms <sub>p90 1598.7 ms</sub>** | 1676.1 ms <sub>p90 1700.4 ms</sub> | 1663.1 ms <sub>p90 1968.3 ms</sub> | xctest |
 | Resume from background | 305.2 ms <sub>p90 319.8 ms</sub> | **296.6 ms <sub>p90 312.1 ms</sub>** | 370.4 ms <sub>p90 399.4 ms</sub> | xctest |
 
 | hello · ios | NitroUI | Exact | Expo (RN) | method |

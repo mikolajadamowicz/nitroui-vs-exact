@@ -24,10 +24,10 @@ const runs: Run[] = existsSync(RESULTS)
 
 /** Headline metrics: [suite, metric, variant | undefined, title, lowerIsBetter]. */
 const HEADLINE: [string, string, string | undefined, string][] = [
-  ['startup', 'ttid', 'cold', 'Cold start → first frame (TTID)'],
   ['startup', 'ttfd', 'cold', 'Cold start → fully drawn (TTFD)'],
-  ['startup', 'ttid', 'launch', 'Launch → first frame (TTID)'],
+  ['startup', 'ttid', 'cold', 'Cold start → first frame (TTID)'],
   ['startup', 'ttfd', 'launch', 'Launch → fully drawn (TTFD)'],
+  ['startup', 'ttid', 'launch', 'Launch → first frame (TTID)'],
   ['startup', 'ttid', 'hot', 'Hot start (TTID)'],
   ['startup', 'resume', 'hot', 'Resume from background'],
   ['startup', 'memoryRssAnonLastKb', 'cold', 'Memory after start (RSS anon)'],
