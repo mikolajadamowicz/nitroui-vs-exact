@@ -3,7 +3,9 @@ import XCTest
 /// Startup of the app in TEST_RUNNER_BENCH_BUNDLE_ID.
 /// - testLaunch: XCTApplicationLaunchMetric = launch to first frame (TTID equivalent).
 /// - testLaunchResponsive: launch until the app's main thread is responsive.
-/// - testFullyDrawn: launch request → `FullyDrawn` marker (TTFD), the same span Android's reportFullyDrawn measures.
+/// - testFullyDrawn: TTFD. `ttfd` = process start → `FullyDrawn` on the app's own clock (the marker module sends it
+///   with the notification), so XCTest's launch handshake is not in it. `ttfdRunner` = this runner's span from just
+///   before `launch()` to the notification arriving, kept as a harness diagnostic.
 /// - testResume: home → foreground (hot start).
 final class StartupTests: XCTestCase {
   override func setUp() { continueAfterFailure = false }
@@ -37,8 +39,10 @@ final class StartupTests: XCTestCase {
       app.terminate()
       let before = uptimeMs()
       app.launch()
-      guard let at = MarkerWatcher.shared.await(marker, since: before) else { return XCTFail("\(marker) not seen") }
-      Samples.add("ttfd", at - before, test: "fullyDrawn")
+      guard let hit = MarkerWatcher.shared.awaitHit(marker, since: before) else { return XCTFail("\(marker) not seen") }
+      guard let app = hit.appSinceStart else { return XCTFail("\(marker) carried no app time: rebuild the app with the current marker module") }
+      Samples.add("ttfd", app, test: "fullyDrawn")
+      Samples.add("ttfdRunner", hit.uptime - before, test: "fullyDrawn")
     }
   }
 

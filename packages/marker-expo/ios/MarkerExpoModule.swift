@@ -37,7 +37,19 @@ public class MarkerExpoModule: Module {
       }
       os_log("BENCH_MARK %{public}s %.3f %.3f", log: benchLog, type: .default, name, sinceStart, uptimeMs)
       // Darwin notification (notify.h, part of the Darwin module) so the XCUITest runner can wait on markers.
-      notify_post("com.bench.marker.\(name)")
+      postMarker(name, sinceStartMs: sinceStart)
     }
   }
+}
+
+// The notification's state carries the mark's time since process start in microseconds, so the test runner can
+// read the app's own clock (process start → mark) instead of timing from its side of XCUIApplication.launch().
+private func postMarker(_ name: String, sinceStartMs: Double) {
+  let key = "com.bench.marker.\(name)"
+  var token: Int32 = 0
+  if notify_register_check(key, &token) == UInt32(NOTIFY_STATUS_OK) {
+    notify_set_state(token, UInt64(max(0, sinceStartMs) * 1000))
+    notify_cancel(token)
+  }
+  notify_post(key)
 }

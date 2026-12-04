@@ -1,7 +1,7 @@
 internal import NitroModules
-import CoreFoundation
 import Darwin
 import Foundation
+import notify
 import os
 
 final class HybridBenchMarker: HybridBenchMarkerSpec {
@@ -43,9 +43,14 @@ final class HybridBenchMarker: HybridBenchMarkerSpec {
     let line = String(format: "BENCH_MARK %@ %.3f %.3f", name, sinceStartMs, uptimeMs)
     os_log("%{public}@", log: log, type: .default, line)
 
-    // Darwin notification for the XCUITest runner process (equivalent to notify_post).
-    let center = CFNotificationCenterGetDarwinNotifyCenter()
-    let notification = CFNotificationName("com.bench.marker.\(name)" as CFString)
-    CFNotificationCenterPostNotification(center, notification, nil, nil, true)
+    // Darwin notification for the XCUITest runner process. Its state carries the time since process start in
+    // microseconds, so the runner reads the app's own clock instead of timing from its side of launch().
+    let key = "com.bench.marker.\(name)"
+    var token: Int32 = 0
+    if notify_register_check(key, &token) == UInt32(NOTIFY_STATUS_OK) {
+      notify_set_state(token, UInt64(max(0, sinceStartMs) * 1000))
+      notify_cancel(token)
+    }
+    notify_post(key)
   }
 }

@@ -71,8 +71,10 @@ export function startup(ctx: RunContext, platform: Platform, targets: Target[], 
           const metric = m.test === 'testLaunch' ? 'ttid' : m.test === 'testLaunchResponsive' ? 'launchResponsive' : m.test === 'testResume' ? 'resume' : `${m.test.replace(/^test/, '')}:${m.metric}`
           push(t, metric, (m.unit as Row['unit']) ?? 'ms', m.values, 'xctest', m.test === 'testResume' ? 'hot' : 'launch')
         }
-        const ttfd = samples.filter((s) => s.label === 'ttfd').map((s) => s.ms)
-        push(t, 'ttfd', 'ms', ttfd, 'xctest+marker', 'launch')
+        // ttfd: process start → FullyDrawn on the app's clock. ttfdRunner: the runner's launch() → notification span,
+        // which includes XCTest's launch handshake (a diagnostic, not a startup time).
+        push(t, 'ttfd', 'ms', samples.filter((s) => s.label === 'ttfd').map((s) => s.ms), 'app-clock', 'launch')
+        push(t, 'ttfdRunner', 'ms', samples.filter((s) => s.label === 'ttfdRunner').map((s) => s.ms), 'xctest+marker', 'launch')
       }
     }
   }
