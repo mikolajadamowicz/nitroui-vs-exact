@@ -19,17 +19,17 @@ export function scenario(ctx: RunContext, platform: Platform, all: Target[], nam
       continue
     }
     const artifact = releaseArtifact(t, platform, { rebuild: o.rebuild })
-    const base = { suite: name, app: t.app.name, framework: t.framework, platform, variant: name }
+    const base = { suite: name, app: t.app.name, framework: t.id, platform, variant: name }
     if (platform === 'android') {
       android.install(o.device, artifact)
       android.compileSpeedProfile(o.device, t.impl.android.package)
-      for (const res of runMacrobenchmark(t, { serial: o.device, testClass: 'ScenarioBenchmark', scenario: name, iterations: o.iterations, compilation: o.compilation, rawDir: ctx.raw(`${name}-android-${t.app.name}-${t.framework}`) })) {
+      for (const res of runMacrobenchmark(t, { serial: o.device, testClass: 'ScenarioBenchmark', scenario: name, iterations: o.iterations, compilation: o.compilation, rawDir: ctx.raw(`${name}-android-${t.app.name}-${t.id}`) })) {
         for (const [k, v] of Object.entries(res.metrics)) rows.push({ ...base, metric: k, unit: /Kb$/.test(k) ? 'kB' : /Count/.test(k) ? 'count' : 'ms', values: v, method: `macrobenchmark(${o.compilation ?? 'partial'})` })
         for (const [k, v] of Object.entries(res.latency)) rows.push({ ...base, metric: `latency:${k}`, unit: 'ms', values: v, method: 'uiautomator+marker' })
       }
     } else {
       ios.install(o.device, artifact)
-      const { metrics, samples } = runXCTest(t, { udid: o.device, tests: ['ScenarioTests/testScenario'], iterations: o.iterations, scenario: name, rawFile: ctx.raw(`${name}-ios-${t.app.name}-${t.framework}.log`) })
+      const { metrics, samples } = runXCTest(t, { udid: o.device, tests: ['ScenarioTests/testScenario'], iterations: o.iterations, scenario: name, rawFile: ctx.raw(`${name}-ios-${t.app.name}-${t.id}.log`) })
       for (const m of metrics) rows.push({ ...base, metric: m.metric, unit: (m.unit as Row['unit']) ?? 'ms', values: m.values, method: 'xctest' })
       const byLabel = new Map<string, number[]>()
       for (const s of samples) byLabel.set(s.label, [...(byLabel.get(s.label) ?? []), s.ms])

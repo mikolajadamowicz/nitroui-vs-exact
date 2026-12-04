@@ -38,7 +38,7 @@ export function apkBreakdown(apk: string): Record<string, { compressed: number; 
 export function size(ctx: RunContext, platform: Platform, targets: Target[], o: SuiteOpts) {
   const rows: Omit<Row, 'stats'>[] = []
   for (const t of targets) {
-    const base = { suite: 'size', app: t.app.name, framework: t.framework, platform, method: 'artifact' }
+    const base = { suite: 'size', app: t.app.name, framework: t.id, platform, method: 'artifact' }
     if (platform === 'android') {
       const apk = releaseArtifact(t, 'android', { rebuild: o.rebuild })
       rows.push({ ...base, metric: 'apkBytes', unit: 'bytes', values: [statSync(apk).size], variant: 'arm64-v8a release' })

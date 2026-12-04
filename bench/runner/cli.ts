@@ -17,6 +17,7 @@ import { buildTime } from './suites/buildtime'
 import { scenario } from './suites/scenario'
 import { size } from './suites/size'
 import { startup, type SuiteOpts } from './suites/startup'
+import { ensureVariant } from './variants'
 
 const HELP = `bun bench <command> [options]
 
@@ -38,7 +39,8 @@ Commands
 Options
   -p, --platform ios|android|both   default: android
   -a, --app <a,b>                   apps (default: all)
-  -f, --framework <a,b>             nitroui, exact, expo (default: all in each manifest)
+  -f, --framework <a,b>             nitroui, exact, expo, or a variant key like exact-baked (default: all;
+                                    a framework selects its variants too)
   -n, --iterations <n>              measured iterations per target (default 30; build-time caps at 5)
       --rounds <n>                  split iterations into rounds with rotated order (default 3)
       --warmups <n>                 discarded first iterations, am-start method (default 2)
@@ -115,15 +117,16 @@ try {
     case 'list':
       for (const m of loadManifests()) {
         console.log(`${m.name}: ${m.description}`)
-        for (const [fw, impl] of Object.entries(m.frameworks)) console.log(`  ${fw.padEnd(8)} ${impl!.path.padEnd(10)} ios ${impl!.ios.bundleId}  android ${impl!.android.package}`)
+        for (const [fw, impl] of Object.entries(m.frameworks)) console.log(`  ${fw.padEnd(12)} ${impl.path.padEnd(12)} ios ${impl.ios.bundleId}  android ${impl.android.package}${impl.variant ? `  (${impl.variant.label} variant of ${impl.variant.from})` : ''}`)
         console.log(`  scenarios: ${m.scenarios.join(', ')}`)
       }
       break
     case 'validate': {
       const errors = loadManifests().flatMap(validate)
       const fixtures = Bun.spawnSync(['bun', 'tools/sync-fixtures.ts', '--check'], { cwd: `${import.meta.dir}/../..`, stdout: 'inherit', stderr: 'inherit' })
+      const variants = errors.length ? { exitCode: 0 } : Bun.spawnSync(['bun', 'tools/make-variants.ts', '--check'], { cwd: `${import.meta.dir}/../..`, stdout: 'inherit', stderr: 'inherit' })
       for (const e of errors) console.error(`✗ ${e}`)
-      if (errors.length || fixtures.exitCode !== 0) process.exit(1)
+      if (errors.length || fixtures.exitCode !== 0 || variants.exitCode !== 0) process.exit(1)
       console.log(`✓ ${loadManifests().length} manifests valid`)
       break
     }
@@ -145,7 +148,11 @@ try {
         const prepare = join(app.dir, 'prepare.sh')
         if (existsSync(prepare)) { console.log(`\n▶ ${app.name}: prepare.sh`); runLive([prepare], { cwd: app.dir }) }
       }
-      for (const t of selected()) { console.log(`\n▶ ${label(t)}`); adapters[t.framework].install(t) }
+      for (const t of selected()) {
+        console.log(`\n▶ ${label(t)}`)
+        if (t.impl.variant) ensureVariant(t)
+        else adapters[t.framework].install(t)
+      }
       break
     }
     case 'build':

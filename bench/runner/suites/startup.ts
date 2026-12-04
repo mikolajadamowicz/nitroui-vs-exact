@@ -26,7 +26,7 @@ export function startup(ctx: RunContext, platform: Platform, targets: Target[], 
   const acc = new Map<string, Omit<Row, 'stats'>>()
   const push = (t: Target, metric: string, unit: Row['unit'], values: number[], method: string, variant?: string) => {
     const key = `${label(t)}|${metric}|${variant}|${method}`
-    const row = acc.get(key) ?? { suite: 'startup', app: t.app.name, framework: t.framework, platform, metric, unit, values: [], method, variant }
+    const row = acc.get(key) ?? { suite: 'startup', app: t.app.name, framework: t.id, platform, metric, unit, values: [], method, variant }
     row.values.push(...values)
     acc.set(key, row)
   }
@@ -55,7 +55,7 @@ export function startup(ctx: RunContext, platform: Platform, targets: Target[], 
         const mem = android.memInfo(o.device, t.impl.android.package)
         if (mem.pssKB) push(t, 'pssAfterStart', 'kB', [mem.pssKB], 'dumpsys', 'cold')
       } else if (platform === 'android') {
-        for (const res of runMacrobenchmark(t, { serial: o.device, testClass: 'StartupBenchmark', iterations: perRound, compilation: o.compilation, rawDir: ctx.raw(`startup-android-${t.app.name}-${t.framework}-r${r}`) })) {
+        for (const res of runMacrobenchmark(t, { serial: o.device, testClass: 'StartupBenchmark', iterations: perRound, compilation: o.compilation, rawDir: ctx.raw(`startup-android-${t.app.name}-${t.id}-r${r}`) })) {
           const mode = res.name.replace('startup', '').toLowerCase()
           for (const [k, v] of Object.entries(res.metrics)) {
             const metric = k === 'timeToInitialDisplayMs' ? 'ttid' : k === 'timeToFullDisplayMs' ? 'ttfd' : k
@@ -64,7 +64,7 @@ export function startup(ctx: RunContext, platform: Platform, targets: Target[], 
         }
       } else {
         const { metrics, samples } = runXCTest(t, {
-          udid: o.device, iterations: perRound, rawFile: ctx.raw(`startup-ios-${t.app.name}-${t.framework}-r${r}.log`),
+          udid: o.device, iterations: perRound, rawFile: ctx.raw(`startup-ios-${t.app.name}-${t.id}-r${r}.log`),
           tests: ['StartupTests/testLaunch', 'StartupTests/testLaunchResponsive', 'StartupTests/testFullyDrawn', 'StartupTests/testResume', 'StartupTests/testIdleMemory'],
         })
         for (const m of metrics) {

@@ -1,3 +1,4 @@
+import { ensureVariant } from '../variants'
 import { utimesSync } from 'node:fs'
 import { adapters } from '../frameworks'
 import { label, type Platform, type Target } from '../manifest'
@@ -12,6 +13,7 @@ export function buildTime(ctx: RunContext, platform: Platform, targets: Target[]
   const rows: Omit<Row, 'stats'>[] = []
   const n = Math.max(1, Math.min(o.iterations, 5))
   for (const t of targets) {
+    ensureVariant(t)
     const a = adapters[t.framework]
     const clean: number[] = [], incremental: number[] = []
     for (let i = 0; i < n; i++) {
@@ -27,7 +29,7 @@ export function buildTime(ctx: RunContext, platform: Platform, targets: Target[]
       a.build(t, platform, { kind: 'release', for: 'simulator' })
       incremental.push(performance.now() - start)
     }
-    const base = { suite: 'build', app: t.app.name, framework: t.framework, platform, unit: 'ms' as const, method: 'wall-clock', variant: 'release' }
+    const base = { suite: 'build', app: t.app.name, framework: t.id, platform, unit: 'ms' as const, method: 'wall-clock', variant: 'release' }
     rows.push({ ...base, metric: 'cleanBuild', values: clean }, { ...base, metric: 'incrementalBuild', values: incremental })
   }
   ctx.add(rows)

@@ -73,9 +73,15 @@ fn ago(minutes: number): string = minutes < 60 ? `${floor(minutes)}m ago` : minu
 component Heavy
   // Seconds since launch, advanced once a second in live mode only.
   state secs = 0
-  resource initial = messages() as shape Feed
+  // The feed is asked for at run time, after first pixel, as the NitroUI and Expo apps parse
+  // messages.json at run time (docs/METHODOLOGY.md rule 1). A resource answered by the Rust data
+  // source would be baked into the plan at build; the `exact-baked` variant (bench.app.json) is that.
   mutation changed as shape Feed
-  derive feed = match changed { case some(f) => f, case none => initial }
+  derive feed = match changed { case some(f) => f, case none => Feed(rows=[]) }
+  action load
+    send changed = messages()
+  task loadFeed mount
+    after(1, load)
   // `BENCH_LIVE` is a launch-environment fact, so it is asked at run time
   // (a resource would be baked with the build machine's environment).
   mutation config as shape Config
@@ -100,8 +106,7 @@ component Heavy
   task clock when live
     every(1000, second)
 
-  // FullyDrawn, once: the first frame callback after the page with its rows is
-  // presented. The rows are baked into the plan, so that is the first frame.
+  // FullyDrawn, once: the first frame callback after the page is presented with its rows.
   resource page = exactPage() as shape Page
   state fullyDrawn = false
   action markFullyDrawn

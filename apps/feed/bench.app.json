@@ -5,41 +5,155 @@
   "frameworks": {
     "nitroui": {
       "path": "nitroui",
-      "ios": { "bundleId": "com.bench.feed.nitroui" },
-      "android": { "package": "com.bench.feed.nitroui", "activity": "com.example.feednitro.MainActivity" }
+      "ios": {
+        "bundleId": "com.bench.feed.nitroui"
+      },
+      "android": {
+        "package": "com.bench.feed.nitroui",
+        "activity": "com.example.feednitro.MainActivity"
+      }
     },
     "exact": {
       "path": "exact",
-      "ios": { "bundleId": "com.bench.feed.exact" },
+      "ios": {
+        "bundleId": "com.bench.feed.exact"
+      },
       "android": {
         "package": "com.bench.feed.exact",
         "activity": "dev.exact.app.MainActivity",
         "uiUnsupported": "Exact's Android host does not put testId in the accessibility tree, so UiAutomator cannot find or tap views by id"
       }
     },
+    "exact-baked": {
+      "path": "exact-baked",
+      "variant": {
+        "label": "baked",
+        "note": "Exact's default build: the 1,000 items are answered at build time and compiled into the plan, so the first frame has them and no TypeScript runs before it. Same app as `exact` without the exactProcess() read that opts loadItems() out of the bake.",
+        "from": "exact",
+        "patches": [
+          {
+            "file": "app.ts",
+            "find": "    void exactProcess().id;\n",
+            "replace": ""
+          }
+        ]
+      },
+      "ios": {
+        "bundleId": "com.bench.feed.exactbaked"
+      },
+      "android": {
+        "package": "com.bench.feed.exactbaked",
+        "activity": "dev.exact.app.MainActivity",
+        "uiUnsupported": "Exact's Android host does not put testId in the accessibility tree, so UiAutomator cannot find or tap views by id"
+      }
+    },
     "expo": {
       "path": "expo",
-      "ios": { "bundleId": "com.bench.feed.expo" },
-      "android": { "package": "com.bench.feed.expo", "activity": "com.bench.feed.expo.MainActivity" }
+      "ios": {
+        "bundleId": "com.bench.feed.expo"
+      },
+      "android": {
+        "package": "com.bench.feed.expo",
+        "activity": "com.bench.feed.expo.MainActivity"
+      }
     }
   },
-  "markers": ["FullyDrawn", "DetailShown", "StressDone"],
+  "markers": [
+    "FullyDrawn",
+    "DetailShown",
+    "StressDone"
+  ],
   "fullyDrawnMarker": "FullyDrawn",
-  "scenarios": ["startup", "scroll", "stress", "navigation", "input", "memory", "size", "build"],
+  "scenarios": [
+    "startup",
+    "scroll",
+    "stress",
+    "navigation",
+    "input",
+    "memory",
+    "size",
+    "build"
+  ],
   "scenarioSteps": {
-    "startup": [{ "waitMarker": "FullyDrawn" }],
-    "scroll": [{ "waitFor": "feed-list" }, { "fling": "feed-list", "direction": "down", "times": 10 }, { "fling": "feed-list", "direction": "up", "times": 10 }],
-    "navigation": [{ "tap": "row-3" }, { "waitMarker": "DetailShown" }, { "back": true }, { "waitFor": "feed-list" }],
-    "input": [{ "tap": "tab-form" }, { "type": "form-name", "text": "The quick brown fox jumps over the lazy dog" }, { "waitFor": "form-preview" }],
+    "startup": [
+      {
+        "waitMarker": "FullyDrawn"
+      }
+    ],
+    "scroll": [
+      {
+        "waitFor": "feed-list"
+      },
+      {
+        "fling": "feed-list",
+        "direction": "down",
+        "times": 10
+      },
+      {
+        "fling": "feed-list",
+        "direction": "up",
+        "times": 10
+      }
+    ],
+    "navigation": [
+      {
+        "tap": "row-3"
+      },
+      {
+        "waitMarker": "DetailShown"
+      },
+      {
+        "back": true
+      },
+      {
+        "waitFor": "feed-list"
+      }
+    ],
+    "input": [
+      {
+        "tap": "tab-form"
+      },
+      {
+        "type": "form-name",
+        "text": "The quick brown fox jumps over the lazy dog"
+      },
+      {
+        "waitFor": "form-preview"
+      }
+    ],
     "stress": [
-      { "tap": "tab-stress" },
-      { "tap": "stress-create-1k", "waitMarker": "StressDone" },
-      { "tap": "stress-update", "waitMarker": "StressDone" },
-      { "tap": "stress-swap", "waitMarker": "StressDone" },
-      { "tap": "stress-clear", "waitMarker": "StressDone" },
-      { "tap": "stress-create-10k", "waitMarker": "StressDone" },
-      { "fling": "stress-list", "direction": "down", "times": 10 },
-      { "tap": "stress-clear", "waitMarker": "StressDone" }
+      {
+        "tap": "tab-stress"
+      },
+      {
+        "tap": "stress-create-1k",
+        "waitMarker": "StressDone"
+      },
+      {
+        "tap": "stress-update",
+        "waitMarker": "StressDone"
+      },
+      {
+        "tap": "stress-swap",
+        "waitMarker": "StressDone"
+      },
+      {
+        "tap": "stress-clear",
+        "waitMarker": "StressDone"
+      },
+      {
+        "tap": "stress-create-10k",
+        "waitMarker": "StressDone"
+      },
+      {
+        "fling": "stress-list",
+        "direction": "down",
+        "times": 10
+      },
+      {
+        "tap": "stress-clear",
+        "waitMarker": "StressDone"
+      }
     ]
   }
 }

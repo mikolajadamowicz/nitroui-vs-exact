@@ -5,29 +5,90 @@
   "frameworks": {
     "nitroui": {
       "path": "nitroui",
-      "ios": { "bundleId": "com.bench.heavylist.nitroui" },
-      "android": { "package": "com.bench.heavylist.nitroui", "activity": "com.example.heavylistnitro.MainActivity" }
+      "ios": {
+        "bundleId": "com.bench.heavylist.nitroui"
+      },
+      "android": {
+        "package": "com.bench.heavylist.nitroui",
+        "activity": "com.example.heavylistnitro.MainActivity"
+      }
     },
     "exact": {
       "path": "exact",
-      "ios": { "bundleId": "com.bench.heavylist.exact" },
+      "ios": {
+        "bundleId": "com.bench.heavylist.exact"
+      },
       "android": {
         "package": "com.bench.heavylist.exact",
         "activity": "dev.exact.app.MainActivity",
         "uiUnsupported": "Exact's Android host does not put testId in the accessibility tree, so UiAutomator cannot find or fling views by id"
       }
     },
+    "exact-baked": {
+      "path": "exact-baked",
+      "variant": {
+        "label": "baked",
+        "note": "Exact's own heavy-list benchmark as built upstream: the Rust data source answers messages() at build time, so the 10,000 rows are compiled into the plan (about 8 MB) and the first frame shows them without parsing messages.json.",
+        "from": "exact",
+        "patches": [
+          {
+            "file": "app.contract",
+            "find": "  // The feed is asked for at run time, after first pixel, as the NitroUI and Expo apps parse\n  // messages.json at run time (docs/METHODOLOGY.md rule 1). A resource answered by the Rust data\n  // source would be baked into the plan at build; the `exact-baked` variant (bench.app.json) is that.\n  mutation changed as shape Feed\n  derive feed = match changed { case some(f) => f, case none => Feed(rows=[]) }\n  action load\n    send changed = messages()\n  task loadFeed mount\n    after(1, load)\n",
+            "replace": "  resource initial = messages() as shape Feed\n  mutation changed as shape Feed\n  derive feed = match changed { case some(f) => f, case none => initial }\n"
+          }
+        ]
+      },
+      "ios": {
+        "bundleId": "com.bench.heavylist.exactbaked"
+      },
+      "android": {
+        "package": "com.bench.heavylist.exactbaked",
+        "activity": "dev.exact.app.MainActivity",
+        "uiUnsupported": "Exact's Android host does not put testId in the accessibility tree, so UiAutomator cannot find or fling views by id"
+      }
+    },
     "expo": {
       "path": "expo",
-      "ios": { "bundleId": "com.bench.heavylist.expo" },
-      "android": { "package": "com.bench.heavylist.expo", "activity": "com.bench.heavylist.expo.MainActivity" }
+      "ios": {
+        "bundleId": "com.bench.heavylist.expo"
+      },
+      "android": {
+        "package": "com.bench.heavylist.expo",
+        "activity": "com.bench.heavylist.expo.MainActivity"
+      }
     }
   },
-  "markers": ["FullyDrawn"],
+  "markers": [
+    "FullyDrawn"
+  ],
   "fullyDrawnMarker": "FullyDrawn",
-  "scenarios": ["startup", "scroll", "memory", "size", "build"],
+  "scenarios": [
+    "startup",
+    "scroll",
+    "memory",
+    "size",
+    "build"
+  ],
   "scenarioSteps": {
-    "startup": [{ "waitMarker": "FullyDrawn" }],
-    "scroll": [{ "waitFor": "messages" }, { "fling": "messages", "direction": "down", "times": 10 }, { "fling": "messages", "direction": "up", "times": 10 }]
+    "startup": [
+      {
+        "waitMarker": "FullyDrawn"
+      }
+    ],
+    "scroll": [
+      {
+        "waitFor": "messages"
+      },
+      {
+        "fling": "messages",
+        "direction": "down",
+        "times": 10
+      },
+      {
+        "fling": "messages",
+        "direction": "up",
+        "times": 10
+      }
+    ]
   }
 }
