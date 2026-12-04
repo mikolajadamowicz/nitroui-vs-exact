@@ -17,6 +17,7 @@ import { buildTime } from './suites/buildtime'
 import { scenario } from './suites/scenario'
 import { size } from './suites/size'
 import { startup, type SuiteOpts } from './suites/startup'
+import { verifyMarkers } from './suites/verify'
 import { ensureVariant } from './variants'
 
 const HELP = `bun bench <command> [options]
@@ -29,6 +30,7 @@ Commands
   install                  install dependencies of every implementation
   build                    release-build every selected target (cached in build-artifacts/)
   startup                  cold/hot startup (TTID, TTFD), idle memory
+  verify-markers           record 3 cold launches per target and check FullyDrawn against the screen (needs ffmpeg)
   scroll | stress | navigation | input
                            a UI scenario from the manifests: frame timing, peak memory, tap→marker latency
   size                     APK / IPA size with breakdown (iOS uses an unsigned device build)
@@ -160,6 +162,9 @@ try {
       break
     case 'startup':
       withRun((ctx, p, o) => startup(ctx, p, selected(), o))
+      break
+    case 'verify-markers':
+      withRun((ctx, p, o) => verifyMarkers(ctx, p, selected(), o))
       break
     case 'scroll': case 'stress': case 'navigation': case 'input':
       withRun((ctx, p, o) => scenario(ctx, p, selected(), command, o))
