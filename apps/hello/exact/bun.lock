@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hello-exact",
+      "dependencies": {
+        "@bench/marker-exact": "file:../../../packages/marker-exact",
+      },
+    },
+  },
+  "packages": {
+    "@bench/marker-exact": ["@bench/marker-exact@file:../../../packages/marker-exact", {}],
+  }
+}

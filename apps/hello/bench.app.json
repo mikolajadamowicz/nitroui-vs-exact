@@ -1,7 +1,7 @@
 {
   "$schema": "../../bench/schema/bench.app.schema.json",
   "name": "hello",
-  "description": "Each framework's starter template with one greeting screen. Measures framework boot cost only.",
+  "description": "Each framework's starter template with one greeting screen plus the FullyDrawn marker. Measures framework boot cost only.",
   "frameworks": {
     "nitroui": {
       "path": "nitroui",
@@ -34,10 +34,21 @@
       }
     }
   },
+  "markers": [
+    "FullyDrawn"
+  ],
+  "fullyDrawnMarker": "FullyDrawn",
   "scenarios": [
     "startup",
     "memory",
     "size",
     "build"
-  ]
+  ],
+  "scenarioSteps": {
+    "startup": [
+      {
+        "waitMarker": "FullyDrawn"
+      }
+    ]
+  }
 }

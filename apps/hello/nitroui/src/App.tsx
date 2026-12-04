@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useLayoutEffect, useMemo } from 'react'
 import { Linking, Platform } from 'nitro-ui-core'
 import { isLiquidGlassSupported, LiquidGlassView } from 'nitro-ui-glass'
 import { createBottomTabNavigator, NavigationContainer } from 'nitro-ui-navigation'
@@ -6,6 +6,7 @@ import { Image, TapGestureRecognizer, Text, useColorScheme, View } from 'nitro-u
 import exploreIcon from './assets/icons/explore.svg'
 import homeIcon from './assets/icons/home.svg'
 import logo from './assets/logo.svg'
+import { markFullyDrawnOnce } from './bench/markers'
 
 const Tab = createBottomTabNavigator()
 // Android and iOS before 26 have no glass, so buttons get a plain background there.
@@ -13,6 +14,10 @@ const buttonBackground = isLiquidGlassSupported ? undefined : 'rgba(120, 120, 12
 
 function HomeScreen() {
   const colorScheme = useColorScheme()
+  // FullyDrawn, once: after the frame that shows this screen (as apps/feed/nitroui's first row).
+  useLayoutEffect(() => {
+    markFullyDrawnOnce()
+  }, [])
   return (
     <View layout={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
       <Image image={logo} layout={{ width: 176, height: 80, marginBottom: 16 }} />

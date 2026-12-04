@@ -1,14 +1,27 @@
 // Hello Exact: the view. app.ts answers what it asks for. Colours, fonts,
 // sizes and the safe area are left unsaid, so each platform supplies its own:
 // the header is the navigation bar, its heading the title, its button a bar item.
+use mark from "@bench/marker-exact"
+
 shape Greeting
   text: string
+
+shape Page
+  presented: bool
 
 routes nav
   home "/"
 
 component HelloExact
   resource greeting = greeting("Hello Exact") as shape Greeting
+  resource page = exactPage() as shape Page
+  // FullyDrawn, once: the first frame after the page shows the greeting (as apps/feed/exact).
+  state fullyDrawn = false
+  action markFullyDrawn
+    mark(name="FullyDrawn")
+    fullyDrawn = true
+  task drawn when page.presented and greeting.text != "" and not fullyDrawn
+    after(1, markFullyDrawn, wait=frame)
   state liked = false
   action like
     liked = not liked
