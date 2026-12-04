@@ -5,7 +5,8 @@ import { label, type Platform, type Target } from '../manifest'
 import * as android from '../platforms/android'
 import * as ios from '../platforms/ios'
 import type { RunContext, Row } from '../results'
-import { dropWarmups } from '../stats'
+import { thermalState } from '../env'
+import { dropWarmups, MIN_RANKED_N } from '../stats'
 
 export type SuiteOpts = { iterations: number; rounds: number; warmups: number; rebuild: boolean; device: string; method?: string; compilation?: string }
 
@@ -19,7 +20,8 @@ export function startup(ctx: RunContext, platform: Platform, targets: Target[], 
   for (const t of targets) {
     const artifact = releaseArtifact(t, platform, { rebuild: o.rebuild })
     platform === 'android' ? android.install(o.device, artifact) : ios.install(o.device, artifact)
-    if (platform === 'android') android.compileSpeedProfile(o.device, t.impl.android.package)
+    // Macrobenchmark compiles each target itself (--compilation); the am-start method gets what a Play install would.
+    if (platform === 'android' && o.method === 'shell') android.compileSpeedProfile(o.device, t.impl.android.package)
   }
   const acc = new Map<string, Omit<Row, 'stats'>>()
   const push = (t: Target, metric: string, unit: Row['unit'], values: number[], method: string, variant?: string) => {
@@ -29,8 +31,14 @@ export function startup(ctx: RunContext, platform: Platform, targets: Target[], 
     acc.set(key, row)
   }
 
+  const thermalAtStart = thermalState()
   for (const [r, order] of rounds(targets, o.rounds).entries()) {
-    console.log(`\n=== startup round ${r + 1}/${o.rounds} (${perRound} iterations each) ===`)
+    const thermal = thermalState()
+    console.log(`\n=== startup round ${r + 1}/${o.rounds} (${perRound} iterations each)${thermal ? `, thermal: ${thermal}` : ''} ===`)
+    if (thermal !== thermalAtStart) {
+      console.warn(`! thermal state changed since the run started (${thermalAtStart} → ${thermal}); round ${r + 1} is marked in env.json`)
+      ctx.noteThermal(platform, r + 1, thermal)
+    }
     for (const t of order) {
       console.log(`\n▶ ${label(t)} ${platform}`)
       if (platform === 'android' && o.method === 'shell') {
@@ -66,6 +74,13 @@ export function startup(ctx: RunContext, platform: Platform, targets: Target[], 
         const ttfd = samples.filter((s) => s.label === 'ttfd').map((s) => s.ms)
         push(t, 'ttfd', 'ms', ttfd, 'xctest+marker', 'launch')
       }
+    }
+  }
+  // Iterations Macrobenchmark or XCTest dropped (a launch it could not read) would silently shrink a row: say so.
+  const expected = perRound * o.rounds
+  for (const row of acc.values()) {
+    if (row.values.length < Math.min(expected, MIN_RANKED_N) && row.metric !== 'pssAfterStart') {
+      console.warn(`! ${row.app}/${row.framework} ${platform} ${row.metric} [${row.variant}]: ${row.values.length} of ${expected} iterations recorded; the report will not rank it`)
     }
   }
   ctx.add([...acc.values()])

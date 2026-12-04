@@ -42,6 +42,9 @@ export function size(ctx: RunContext, platform: Platform, targets: Target[], o: 
     if (platform === 'android') {
       const apk = releaseArtifact(t, 'android', { rebuild: o.rebuild })
       rows.push({ ...base, metric: 'apkBytes', unit: 'bytes', values: [statSync(apk).size], variant: 'arm64-v8a release' })
+      // Whether `--compilation partial` has a baseline profile to apply (otherwise partial means JIT only).
+      const prof = run(['unzip', '-l', apk, 'assets/dexopt/baseline.prof'], { quiet: true, allowFail: true }).stdout.match(/^\s*(\d+)\s.*baseline\.prof$/m)
+      rows.push({ ...base, metric: 'baselineProfileBytes', unit: 'bytes', values: [prof ? Number(prof[1]) : 0], variant: 'assets/dexopt/baseline.prof' })
       for (const [cat, v] of Object.entries(apkBreakdown(apk))) {
         rows.push({ ...base, metric: `apk:${cat}:compressed`, unit: 'bytes', values: [v.compressed] })
         rows.push({ ...base, metric: `apk:${cat}:uncompressed`, unit: 'bytes', values: [v.uncompressed] })
